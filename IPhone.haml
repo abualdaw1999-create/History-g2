@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تاريخ ثاني متوسط">
+<meta name="theme-color" content="#1b4332">
+<title>تاريخ ثاني متوسط - المنهج السوداني المتكامل</title>
+
+<script>
+  (function() {
+    const iconSvg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+        <rect width="192" height="192" rx="38" fill="#1b4332"/>
+        <rect x="14" y="14" width="164" height="164" rx="28" fill="none" stroke="#d4a373" stroke-width="5"/>
+        <text x="96" y="124" font-size="88" font-weight="bold" text-anchor="middle" fill="#d4a373" font-family="Arial, Tahoma, sans-serif">ت</text>
+      </svg>
+    `.trim();
+
+    const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+
+    const appleIcon = document.createElement("link");
+    appleIcon.rel = "apple-touch-icon";
+    appleIcon.href = iconDataUrl;
+    document.head.appendChild(appleIcon);
+
+    const manifestData = {
+      name: "تاريخ ثاني متوسط - المنهج السوداني",
+      short_name: "تاريخ ثاني متوسط",
+      start_url: "./",
+      scope: "./",
+      display: "standalone",
+      background_color: "#f4f6f8",
+      theme_color: "#1b4332",
+      icons: [
+        {
+          src: iconDataUrl,
+          sizes: "192x192",
+          type: "image/svg+xml",
+          purpose: "any"
+        }
+      ]
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+    const manifestUrl = URL.createObjectURL(manifestBlob);
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = manifestUrl;
+    document.head.appendChild(manifestLink);
+
+    if ("serviceWorker" in navigator) {
+      const swScript = `
+        const CACHE_NAME = "sd-history-g2-pwa-v1";
+        self.addEventListener("install", (event) => {
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => {
+              return cache.addAll(["./", "./index.html"]);
+            })
+          );
+          self.skipWaiting();
+        });
+
+        self.addEventListener("activate", (event) => {
+          event.waitUntil(
+            caches.keys().then((keys) => {
+              return Promise.all(
+                keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+              );
+            })
+          );
+          self.clients.claim();
+        });
+
+        self.addEventListener("fetch", (event) => {
+          if (event.request.method !== "GET") return;
+          event.respondWith(
+            caches.match(event.request).then((cached) => {
+              if (cached) return cached;
+              return fetch(event.request).then((response) => {
+                if (!response || response.status !== 200 || response.type !== "basic") {
+                  return response;
+                }
+                const clone = response.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                return response;
+              }).catch(() => cached);
+            })
+          );
+        });
+      `;
+
+      const swBlob = new Blob([swScript], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      });
+    }
+  })();
+</script>
+
+<style>
+  :root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --accent: #d4a373;
+    --accent-dark: #bc8a5f;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --unit-head: #eef2f6;
+    --opt-bg: #f8fafc;
+    --note-bg: #fefae0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --font-scale: 1;
+  }
+
+  body.dark {
+    --primary: #0f291e;
+    --primary-light: #1b4332;
+    --accent: #e0b17e;
+    --accent-dark: #c99660;
+    --bg: #0b1120;
+    --card: #162032;
+    --unit-head: #1e293b;
+    --opt-bg: #1e293b;
+    --note-bg: #292415;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #2d3b52;
+    --success: #22c55e;
+    --danger: #ef4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background-color: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 78px; transition: background 0.25s, color 0.25s; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2); border-bottom: 3px solid var(--accent);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .header-title h1 { font-size: 1.05rem; font-weight: 800; }
+  .header-title p { font-size: 0.75rem; color: #f3e8d2; opacity: 0.9; }
+  .header-actions { display: flex; align-items: center; gap: 5px; }
+
+  .icon-btn {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28);
+    color: white; padding: 6px 9px; border-radius: 8px; font-size: 0.8rem;
+    cursor: pointer; font-weight: 700;
+  }
+  .back-btn { display: none; background: var(--accent); color: #111827; border: none; }
+
+  /* Progress Box */
+  .progress-box { background: rgba(0,0,0,0.24); border-radius: 10px; padding: 9px 12px; margin-top: 10px; }
+  .progress-info { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 5px; }
+  .progress-track { background: rgba(255,255,255,0.2); height: 7px; border-radius: 4px; overflow: hidden; }
+  .progress-fill { background: var(--accent); height: 100%; width: 0%; transition: width 0.4s ease; }
+
+  .container { max-width: 740px; margin: 0 auto; padding: 14px; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+    border-top: 1.5px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+    z-index: 99; box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+  }
+  .nav-item {
+    padding: 9px 4px; border: none; background: transparent; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  .nav-item span.nav-icon { font-size: 1.15rem; }
+  .nav-item.active { color: var(--primary-light); border-top: 3px solid var(--accent); }
+  body.dark .nav-item.active { color: var(--accent); }
+
+  /* Search & Quick Banner */
+  .search-input {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 0.92rem; background: var(--card); color: var(--text);
+    outline: none; margin-bottom: 12px;
+  }
+  .search-input:focus { border-color: var(--accent); }
+
+  .global-exam-banner {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    color: white; padding: 13px 15px; border-radius: 12px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    border: 1px solid var(--accent); cursor: pointer;
+  }
+  .global-exam-banner h3 { font-size: 0.95rem; margin-bottom: 2px; }
+  .global-exam-banner p { font-size: 0.76rem; opacity: 0.9; }
+  .global-exam-banner .start-pill {
+    background: var(--accent); color: #111827; padding: 6px 12px; border-radius: 20px;
+    font-weight: 800; font-size: 0.8rem; white-space: nowrap;
+  }
+
+  /* Unit Icons Grid */
+  .units-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .unit-icon-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-bottom: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: transform 0.15s, border-color 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .unit-icon-card:active { transform: scale(0.97); }
+  .unit-emoji {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--unit-head);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.65rem;
+    border: 1px solid var(--border);
+  }
+  .unit-icon-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .unit-icon-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .unit-mini-bar {
+    width: 100%; height: 5px; background: var(--unit-head);
+    border-radius: 4px; overflow: hidden; margin-top: 2px;
+  }
+  .unit-mini-fill {
+    height: 100%; background: var(--success); width: 0%; transition: width 0.3s;
+  }
+
+  /* Unit Lessons List Card */
+  .unit-card {
+    background: var(--card); border-radius: 12px; margin-bottom: 15px;
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .unit-header {
+    background: var(--unit-head); padding: 13px 15px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-right: 4px solid var(--accent);
+  }
+  .unit-header h2 { font-size: 0.95rem; color: var(--text); }
+  .unit-badge { background: var(--primary-light); color: white; font-size: 0.75rem; padding: 2px 9px; border-radius: 12px; white-space: nowrap; }
+
+  .lesson-item {
+    padding: 12px 15px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  }
+  .lesson-item:active { background: var(--unit-head); }
+  .lesson-title { font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; flex-shrink: 0; }
+  .status-dot.done { background: var(--success); }
+  .fav-star { color: #f59e0b; font-size: 0.95rem; }
+
+  .unit-quiz-footer { padding: 11px 15px; border-top: 1px dashed var(--border); background: var(--unit-head); }
+  .unit-exam-btn {
+    width: 100%; padding: 9px; border-radius: 8px; border: 1.5px solid var(--accent);
+    background: var(--primary-light); color: white; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+  }
+
+  /* Views */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  .lesson-banner {
+    background: var(--card); padding: 15px; border-radius: 12px;
+    border: 1px solid var(--border); margin-bottom: 12px; border-top: 4px solid var(--accent);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .lesson-banner span { font-size: 0.78rem; color: var(--accent-dark); font-weight: bold; }
+  body.dark .lesson-banner span { color: var(--accent); }
+  .lesson-banner h2 { font-size: 1.08rem; margin-top: 3px; }
+  .bookmark-btn {
+    background: var(--unit-head); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 11px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-weight: bold;
+  }
+  .bookmark-btn.saved { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    margin-bottom: 12px; background: var(--unit-head); padding: 5px; border-radius: 10px;
+  }
+  .tab-btn {
+    padding: 8px 4px; border: none; border-radius: 8px; background: transparent;
+    font-weight: 700; font-size: 0.84rem; color: var(--text); cursor: pointer;
+  }
+  .tab-btn.active { background: var(--primary-light); color: white; }
+
+  .content-card {
+    background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .summary-list { list-style: none; }
+  .summary-list li {
+    position: relative; padding-right: 18px; margin-bottom: 11px;
+    font-size: calc(0.95rem * var(--font-scale)); line-height: 1.75;
+  }
+  .summary-list li::before { content: "◆"; color: var(--accent); position: absolute; right: 0; top: 0; font-size: 0.8rem; }
+  .highlight-box {
+    background: var(--note-bg); border-right: 4px solid var(--accent);
+    padding: 12px; border-radius: 8px; margin-top: 14px;
+    font-size: calc(0.88rem * var(--font-scale));
+  }
+
+  /* Extra Tables inside Summary */
+  .extra-blocks { margin-top: 12px; }
+  .mini-table {
+    width: 100%; border-collapse: collapse; margin: 10px 0;
+    font-size: calc(0.84rem * var(--font-scale)); background: var(--opt-bg);
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+  }
+  .mini-table th {
+    background: var(--primary-light); color: #fff; padding: 8px 9px; text-align: right;
+  }
+  .mini-table td {
+    padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+
+  /* Flashcards */
+  .flashcard {
+    background: var(--card); border: 2px solid var(--primary-light); border-radius: 14px;
+    min-height: 185px; padding: 22px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .flashcard.flipped { background: var(--primary-light); color: white; border-color: var(--accent); }
+  .fc-label { font-size: 0.75rem; opacity: 0.75; margin-bottom: 8px; }
+  .fc-text { font-size: calc(1.05rem * var(--font-scale)); font-weight: 700; }
+  .fc-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+  /* Buttons */
+  .btn { padding: 10px 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.88rem; flex: 1; text-align: center; }
+  .btn-primary { background: var(--primary-light); color: white; }
+  .btn-outline { background: var(--card); border: 1.5px solid var(--primary-light); color: var(--text); }
+  .btn-success { background: var(--success); color: white; width: 100%; margin-top: 14px; padding: 12px; font-size: 0.95rem; }
+  .btn-share { background: #25D366; color: white; width: 100%; margin-top: 10px; padding: 11px; }
+
+  /* Quiz */
+  .quiz-q { background: var(--card); padding: 15px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
+  .quiz-q p { font-weight: 700; margin-bottom: 10px; font-size: calc(0.94rem * var(--font-scale)); }
+  .opt-btn {
+    display: block; width: 100%; text-align: right; padding: 10px 13px; margin-bottom: 7px;
+    border: 1.5px solid var(--border); border-radius: 8px; background: var(--opt-bg);
+    color: var(--text); font-size: calc(0.88rem * var(--font-scale)); cursor: pointer; font-weight: 600;
+  }
+  .opt-btn.correct { background: rgba(22, 163, 74, 0.22); border-color: var(--success); }
+  .opt-btn.wrong { background: rgba(220, 38, 38, 0.22); border-color: var(--danger); }
+  .quiz-score {
+    background: var(--primary-light); color: white; padding: 15px; border-radius: 10px;
+    text-align: center; font-weight: bold; margin-top: 12px; display: none;
+  }
+
+  /* Timeline */
+  .timeline { position: relative; padding-right: 22px; border-right: 3px solid var(--accent); margin-top: 10px; }
+  .tl-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 12px; position: relative;
+  }
+  .tl-item::before {
+    content: ""; width: 13px; height: 13px; background: var(--primary-light);
+    border: 3px solid var(--accent); border-radius: 50%; position: absolute; right: -30px; top: 15px;
+  }
+  .tl-date {
+    display: inline-block; background: var(--accent); color: #111827;
+    font-weight: 800; font-size: 0.78rem; padding: 2px 9px; border-radius: 6px; margin-bottom: 5px;
+  }
+  .tl-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 3px; }
+  .tl-desc { font-size: 0.84rem; color: var(--muted); }
+
+  /* Glossary */
+  .gloss-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 10px; border-right: 4px solid var(--primary-light);
+  }
+  .gloss-term { font-weight: 800; color: var(--primary-light); font-size: 0.95rem; margin-bottom: 4px; }
+  body.dark .gloss-term { color: var(--accent); }
+  .gloss-def { font-size: 0.88rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-title">
+      <h1>تاريخ الصف الثاني المتوسط</h1>
+      <p>المنهج السوداني — دليل الدراسة الشامل</p>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="changeFont(0.1)" title="تكبير الخط">A+</button>
+      <button class="icon-btn" onclick="changeFont(-0.1)" title="تصغير الخط">A-</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleDarkMode()">🌙</button>
+      <button class="icon-btn back-btn" id="backBtn" onclick="handleBack()">← رجوع</button>
+    </div>
+  </div>
+  <div class="progress-box" id="progressBox">
+    <div class="progress-info">
+      <span>إنجاز المنهج</span>
+      <span id="progressText">0 / 25 درس (0%)</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 1. Home Icons Grid View -->
+  <div id="view-home" class="view-section active">
+    <div class="global-exam-banner" onclick="openGlobalExam()">
+      <div>
+        <h3>🏆 الامتحان التجريبي الشامل</h3>
+        <p>15 سؤالاً متنوعاً من جميع الوحدات</p>
+      </div>
+      <span class="start-pill">ابدأ الآن</span>
+    </div>
+    <input type="text" class="search-input" id="searchInput" placeholder="ابحث سريعاً عن درس (مثال: الفونج، الأموي، النهضة)..." onkeyup="filterLessons()">
+    <div id="searchResultsContainer"></div>
+    <div class="units-grid" id="unitsGridContainer"></div>
+  </div>
+
+  <!-- 1b. Selected Unit Lessons View -->
+  <div id="view-unit" class="view-section">
+    <div id="selectedUnitContainer"></div>
+  </div>
+
+  <!-- 2. Timeline View -->
+  <div id="view-timeline" class="view-section">
+    <div class="lesson-banner" style="display:block;">
+      <span>المرجع الزمني للمنهج</span>
+      <h2>الخط الزمني لأهم الأحداث التاريخية</h2>
+    </div>
+    <div class="timeline" id="timelineContainer"></div>
+  </div>
+
+  <!-- 3. Glossary View -->
+  <div id="view-glossary" class="view-section">
+    <div class="lesson-banner" style="display:block;">
+      <span>قاموس المنهج</span>
+      <h2>أهم الشخصيات والمصطلحات التاريخية</h2>
+    </div>
+    <input type="text" class="search-input" id="glossSearch" placeholder="ابحث عن شخصية أو مصطلح (مثال: البقط، منسا موسى)..." onkeyup="renderGlossary()">
+    <div id="glossaryContainer"></div>
+  </div>
+
+  <!-- 4. Bookmarks / Saved View -->
+  <div id="view-saved" class="view-section">
+    <div class="lesson-banner" style="display:block;">
+      <span>حقيبة ليلة الامتحان</span>
+      <h2>الدروس المحفوظة في المفضلة</h2>
+    </div>
+    <div id="savedContainer"></div>
+  </div>
+
+  <!-- 5. Lesson Detail View -->
+  <div id="view-lesson" class="view-section">
+    <div class="lesson-banner">
+      <div>
+        <span id="lessonUnitLabel">الوحدة</span>
+        <h2 id="lessonTitleLabel">عنوان الدرس</h2>
+      </div>
+      <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()">☆ حفظ</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('summary', this)">الملخص</button>
+      <button class="tab-btn" onclick="switchTab('cards', this)">بطاقات الحفظ</button>
+      <button class="tab-btn" onclick="switchTab('quiz', this)">اختبر نفسك</button>
+    </div>
+
+    <div id="tab-summary" class="content-card">
+      <ul class="summary-list" id="summaryList"></ul>
+      <div class="extra-blocks" id="extraBlocks"></div>
+      <div class="highlight-box" id="lessonNote"></div>
+      <button class="btn btn-success" id="completeBtn" onclick="toggleComplete()">✓ تحديد الدرس كمكتمل</button>
+    </div>
+
+    <div id="tab-cards" style="display:none;">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="fc-label" id="fcLabel">السؤال / المصطلح (اضغط للقلب)</div>
+        <div class="fc-text" id="fcText">...</div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-outline" onclick="prevCard()">السابق</button>
+        <span id="fcCounter" style="font-weight:bold; font-size:0.9rem;">1 / 3</span>
+        <button class="btn btn-primary" onclick="nextCard()">التالي</button>
+      </div>
+    </div>
+
+    <div id="tab-quiz" style="display:none;">
+      <div id="quizContainer"></div>
+      <div class="quiz-score" id="quizScore"></div>
+    </div>
+  </div>
+
+  <!-- 6. Exam View -->
+  <div id="view-exam" class="view-section">
+    <div class="lesson-banner" style="display:block;">
+      <span id="examSubLabel">اختبار تقييمي</span>
+      <h2 id="examMainTitle">عنوان الاختبار</h2>
+    </div>
+    <div id="examContainer"></div>
+    <div class="quiz-score" id="examScore"></div>
+    <button class="btn btn-share" id="shareScoreBtn" style="display:none;" onclick="shareResult()">📤 مشاركة النتيجة عبر واتساب</button>
+    <button class="btn btn-outline" style="width:100%; margin-top:10px;" onclick="goHome()">العودة للوحدات</button>
+  </div>
+</div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" onclick="switchMainNav('home', this)">
+    <span class="nav-icon">⊞</span><span>الوحدات</span>
+  </button>
+  <button class="nav-item" onclick="switchMainNav('timeline', this)">
+    <span class="nav-icon">⏳</span><span>الخط الزمني</span>
+  </button>
+  <button class="nav-item" onclick="switchMainNav('glossary', this)">
+    <span class="nav-icon">📖</span><span>المصطلحات</span>
+  </button>
+  <button class="nav-item" onclick="switchMainNav('saved', this)">
+    <span class="nav-icon">⭐</span><span>المفضلة</span>
+  </button>
+</nav>
+
+<script>
+const syllabus = [
+  {
+    "emoji": "🇸🇩",
+    "shortTitle": "الوحدة 1: تاريخ السودان",
+    "unit": "الوحدة الأولى: من تاريخ السودان",
+    "lessons": [
+      {
+        "id": "u1_1",
+        "title": "1. هجرة العرب إلى السودان",
+        "summary": [
+          "بدأت صلات العرب بالسودان منذ القدم عبر التجارة عبر البحر الأحمر وصحراء سيناء.",
+          "تدفقت الهجرات العربية بكثافة بعد ظهور الإسلام وفتح مصر على يد عمرو بن العاص (20هـ / 641م).",
+          "سلك العرب طريقين رئيسيين: الطريق الشمالي عبر مصر والنوبة، والطريق الشرقي عبر البحر الأحمر وموانئ عيذاب وسواكن وباضع.",
+          "من أبرز القبائل العربية المهاجرة: جهينة، ربيعة، الكواهلة، الجعليون، والعبابدة.",
+          "أدت المصاهرة والتجارة والتسامح إلى اندماج العرب بالسكان المحليين وانتشار الإسلام واللغة العربية."
+        ],
+        "note": "تميز دخول الإسلام إلى السودان بالطابع السلمي القائم على التجارة والمصاهرة والقدوة الحسنة.",
+        "cards": [
+          {
+            "q": "ما هما الطريقان الرئيسيان لهجرة العرب إلى السودان؟",
+            "a": "الطريق الشمالي (عبر مصر والنوبة) والطريق الشرقي (عبر البحر الأحمر)."
+          },
+          {
+            "q": "اذكر أهم موانئ البحر الأحمر التي استقبلت الهجرات العربية.",
+            "a": "عيذاب، سواكن، وباضع."
+          },
+          {
+            "q": "متى فُتحت مصر على يد عمرو بن العاص؟",
+            "a": "عام 20هـ الموافق 641م."
+          },
+          {
+            "q": "ما الفرق بين الدافع السياسي والدافع الاقتصادي لهجرة العرب؟",
+            "a": "السياسي لتأمين حدود مصر الجنوبية والهروب من الفتن، والاقتصادي للبحث عن الذهب والزمرد والمراعي والسلع."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "من أشهر الموانئ السودانية القديمة التي عبر منها العرب شرقاً:",
+            "opts": [
+              "بورتسودان",
+              "عيذاب وسواكن",
+              "ود مدني"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "اتسم انتشار الإسلام في السودان بأنه تم عن طريق:",
+            "opts": [
+              "الحروب الطويلة",
+              "التجارة والمصاهرة السلمية",
+              "الاستعمار الأجنبي"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "بدأت محاولات العرب المسلمين لفتح السودان في خلافة:",
+            "opts": [
+              "أبي بكر الصديق",
+              "عمر بن الخطاب",
+              "معاوية بن أبي سفيان"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": "<div class=\"highlight-box\">\n            <strong>💡 سؤال متكرر في الامتحان:</strong>\n            إذا سُئلت: \"ما الدافع لتأمين حدود مصر الجنوبية؟\" فنوعه <strong>دافع سياسي</strong>، أما الحصول على الذهب والمعادن فنوعه <strong>دافع اقتصادي</strong>.\n          </div>"
+      },
+      {
+        "id": "u1_2",
+        "title": "2. المعاهدات بين المسلمين والنوبة والبجا",
+        "summary": [
+          "بعد فتح مصر، اتجه المسلمون جنوباً لتأمين الحدود، فواجهوا مملكة المقرة النوبية.",
+          "عقد عبد الله بن سعد بن أبي السرح اتفاقية (البقط) مع ملك النوبة قليدوروث عام 31هـ / 652م.",
+          "نصت اتفاقية البقط على: عدم الاعتداء المتبادل، حرية التجارة والمرور، بناء مسجد في دنقلا، وتبادل السلع.",
+          "في الشرق، نقض البجا العهود وهاجموا صعيد مصر، فأرسل الخليفة المتوكل القائد محمد بن عبد الله القمي عام 241هـ.",
+          "أُبرمت معاهدة مع زعيم البجا (كنون بن عبد العزيز) نصت على دفع الجزية، السماح للمسلمين بالعمل في مناجم الذهب (العلاقي)، وحماية المساجد."
+        ],
+        "note": "تُعد اتفاقية البقط من أطول المعاهدات السلمية في التاريخ الإسلامي، إذ استمرت لأكثر من ستة قرون.",
+        "cards": [
+          {
+            "q": "من وقع اتفاقية البقط ومتى؟",
+            "a": "عبد الله بن سعد بن أبي السرح وملك النوبة قليدوروث عام 31هـ (652م)."
+          },
+          {
+            "q": "من هو القائد العباسي الذي أخضع البجا؟",
+            "a": "محمد بن عبد الله القمي في عهد الخليفة المتوكل عام 241هـ."
+          },
+          {
+            "q": "ما هي المناجم التي سُمح للمسلمين بالعمل فيها بأرض البجا؟",
+            "a": "مناجم الذهب والزمرد في وادي العلاقي."
+          },
+          {
+            "q": "ما التزام البجا المادي السنوي في المعاهدة؟",
+            "a": "دفع 100 رأس من الإبل سنوياً وحماية المساجد."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "استمرت اتفاقية البقط بين المسلمين والنوبة قرابة:",
+            "opts": [
+              "قرن واحد",
+              "ستة قرون",
+              "عشرة أعوام"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "كانت عاصمة مملكة المقرة النوبية التي بُني فيها المسجد هي:",
+            "opts": [
+              "سوبا",
+              "دنقلا العجوز",
+              "سنار"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "عدد الرؤوس من الإبل التي تعهد البجا بدفعها سنوياً للمسلمين:",
+            "opts": [
+              "100 رأس",
+              "360 رأساً",
+              "500 رأس"
+            ],
+            "ans": 0
+          }
+        ],
+        "extraHtml": "<table class=\"mini-table\">\n              <tr><th>وجه المقارنة</th><th>اتفاقية البقط (مع النوبة)</th><th>اتفاقية البجا</th></tr>\n              <tr><td><strong>الطرف المسلم</strong></td><td>والي مصر: عبد الله بن سعد بن أبي السرح</td><td>القائد: عبد الله بن أبي الجهم</td></tr>\n              <tr><td><strong>الطرف السوداني</strong></td><td>ملك النوبة: قاليدرون</td><td>زعيم البجا: كنون بن عبد العزيز</td></tr>\n              <tr><td><strong>التزام السودانيين</strong></td><td>دفع 360 رجلاً سنوياً + حماية مسجد دنقلا</td><td>دفع 100 رأس من الإبل سنوياً + السماح بالعمل في مناجم الذهب</td></tr>\n              <tr><td><strong>التزام العرب</strong></td><td>عدم الغزو + إرسال القمح والشعير والعدس والملابس</td><td>مساندة البجا ضد أعدائهم + السماح لهم بالتجارة في مصر</td></tr>\n            </table>\n<div class=\"highlight-box\">\n            <strong>💡 لماذا دفع البجا الإبل ولم يدفعها النوبة؟</strong>\n            لأن البجا رعاة إبل في الصحراء الشرقية، بينما النوبة سكان زراعة واستقرار على ضفاف النيل.\n          </div>"
+      },
+      {
+        "id": "u1_3",
+        "title": "3. نتائج دخول العرب إلى السودان",
+        "summary": [
+          "انتشار الدين الإسلامي محل المسيحية والديانات المحلية، وظهور الخلاوي والمساجد.",
+          "سيادة اللغة العربية كلغة تخاطب وثقافة وتجارة مع بقاء اللغات المحلية في بعض المناطق.",
+          "ظهور ملامح اجتماعية جديدة نتيجة التزاوج والمصاهرة وتكوّن القبائل السودانية الحالية.",
+          "انهيار الممالك المسيحية (المقرة وعلوة) وقيام ممالك وسلطنات إسلامية وطنية."
+        ],
+        "note": "ساهمت الخلاوي القرآنية بدور عظيم في تعليم القراءة والكتابة ونشر الثقافة الإسلامية في ربوع السودان.",
+        "cards": [
+          {
+            "q": "ما هما المملكتان المسيحيتان اللتان انهارتا في السودان؟",
+            "a": "مملكة المقرة في الشمال ومملكة علوة في الوسط (عاصمتها سوبا)."
+          },
+          {
+            "q": "ما المؤسسة التعليمية التي نشرت الإسلام واللغة العربية في السودان؟",
+            "a": "الخلوة (الخلاوي القرآنية)."
+          },
+          {
+            "q": "منذ أي عهد توثقت صلات السودان بالعالم الإسلامي؟",
+            "a": "منذ العهد الأموي ثم العباسي حتى العثماني."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "كانت عاصمة مملكة علوة المسيحية هي:",
+            "opts": [
+              "سوبا",
+              "فرس",
+              "بربر"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "من أبرز النتائج الثقافية لدخول العرب إلى السودان:",
+            "opts": [
+              "اختفاء الزراعة",
+              "انتشار اللغة العربية والخلاوي",
+              "توقف التجارة"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "توثقت صلات السودان بالعالم الإسلامي منذ عهد الخلافة:",
+            "opts": [
+              "الأموية",
+              "العباسية",
+              "الفاطمية"
+            ],
+            "ans": 0
+          }
+        ],
+        "extraHtml": "<div class=\"highlight-box\">\n            <strong>💡 انتبه للتقسيم اللغوي:</strong>\n            انقسم المتحدثون بالعربية في السودان إلى قسمين: قسم تحدث العربية وحدها واختفت لغاته المحلية، وقسم تحدث العربية مع احتفاظه بلغته القديمة.\n          </div>"
+      },
+      {
+        "id": "u1_4",
+        "title": "4. السلطنة الزرقاء (سلطنة الفونج 1504 - 1821م)",
+        "summary": [
+          "تأسست عام 1504م (910هـ) بالتحالف بين عمارة دنقس (زعيم الفونج) وعبد الله جماع (زعيم العبدلاب) لإسقاط مملكة علوة.",
+          "اتخذ الفونج مدينة (سنار) عاصمة لهم، وامتد نفوذهم من الشلال الثالث شمالاً إلى فازوغلي جنوباً.",
+          "بلغت السلطنة ذروتها في عهد السلطان بادي الثاني (أبو دقن) وبادي الرابع (أبو شلوخ).",
+          "شجع ملوك الفونج العلماء والمتصوفة مثل الشيخ إدريس ود الأرباب والشيخ حسن ود حسونة.",
+          "ضعفت السلطنة في أواخر عهدها بسبب صراعات الأسرة الحاكمة واستبداد وزراء الهمج حتى سقطت عام 1821م."
+        ],
+        "note": "تُعرف سلطنة الفونج بالسلطنة الزرقاء، وكانت أول دولة إسلامية كبرى توحد معظم أجزاء السودان.",
+        "cards": [
+          {
+            "q": "متى تأسست سلطنة الفونج ومن مؤسساها؟",
+            "a": "عام 1504م بالتحالف بين عمارة دنقس وعبد الله جماع."
+          },
+          {
+            "q": "ما عاصمة سلطنة الفونج؟",
+            "a": "مدينة سنار."
+          },
+          {
+            "q": "من هم الوزراء الذين سيطروا على الحكم في أواخر عهد الفونج؟",
+            "a": "وزراء الهمج (مثل محمد أبو لكيلك)."
+          },
+          {
+            "q": "ما شارات الملك عند تتويج سلطان الفونج؟",
+            "a": "الجلوس على الككر ووضع الطاقية أم قرينات ثم البيعة."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "تحالف عمارة دنقس مع عبد الله جماع لإسقاط مملكة:",
+            "opts": [
+              "المقرة",
+              "علوة",
+              "أكسوم"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "سقطت سلطنة الفونج عام 1821م على يد:",
+            "opts": [
+              "الحملة التركية المصرية",
+              "الإنجليز",
+              "الأحباش"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "المقعد الخشبي البسيط الذي يجلس عليه سلطان الفونج عند تتويجه يُسمى:",
+            "opts": [
+              "الدمور",
+              "الككر",
+              "الديوان"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": "<div class=\"highlight-box\">\n            <strong>💡 أسباب السقوط (1821م):</strong>\n            النزاعات على السلطة + الحروب + المجاعات والأوبئة + استقلال المشيخات + غزو إسماعيل باشا.\n          </div>"
+      },
+      {
+        "id": "u1_5",
+        "title": "5. مشيخة العبدلاب",
+        "summary": [
+          "أسسها الشيخ عبد الله جماع، واتخذت من مدينة (قري) شمال الخرطوم عاصمة لها ثم انتقلت إلى حلفاية الملوك.",
+          "حكم العبدلاب القسم الشمالي من سلطنة الفونج نيابة عن سلطان سنار، ولُقب زعيمهم بـ (المانجل).",
+          "من أشهر شيوخهم: الشيخ عجيب المانجل الذي اشتهر بالعدل وتشجيع العلم وبناء المساجد.",
+          "حدث خلاف بين الشيخ عجيب وسلطان الفونج أدى لمعركة (كركوج) عام 1611م التي استُشهد فيها الشيخ عجيب، ثم عاد الصلح بين الطرفين."
+        ],
+        "note": "لعب العبدلاب دوراً رئيسياً في حماية الحدود الشمالية للسودان وتأمين طرق القوافل التجارية والحج.",
+        "cards": [
+          {
+            "q": "ما عاصمة مشيخة العبدلاب الأولى؟",
+            "a": "مدينة قري (ثم انتقلت إلى حلفاية الملوك)."
+          },
+          {
+            "q": "ما اللقب الذي كان يُطلق على حاكم العبدلاب؟",
+            "a": "المانجل."
+          },
+          {
+            "q": "في أي معركة استُشهد الشيخ عجيب المانجل؟",
+            "a": "معركة كركوج عام 1611م."
+          },
+          {
+            "q": "من هو الشيخ الذي أوقف أملاكه في المدينة المنورة لطلاب العلم؟",
+            "a": "الشيخ دياب أبو نايب."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "العاصمة الأولى لمشيخة العبدلاب هي:",
+            "opts": [
+              "قري",
+              "شندي",
+              "المتمة"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "اشتهر من شيوخ العبدلاب بالعدل ونشر العلم:",
+            "opts": [
+              "عمارة دنقس",
+              "عجيب المانجل",
+              "تيراب"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "العاصمة الأولى لمشيخة العبدلاب قرب شلال السبلوقة هي:",
+            "opts": [
+              "حلفاية الملوك",
+              "قري",
+              "شندي"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u1_6",
+        "title": "6. مملكة تقلي",
+        "summary": [
+          "نشأت في جبال النوبة بجنوب كردفان في القرن السادس عشر الميلادي على يد (محمد الجعلي) الذي تزوج من ابنة زعيم المنطقة وأسس أسرة حكمت تقلي.",
+          "تُلقب ملوكها بلقب (المك)، واشتهرت بموقعها الجبلي الحصين.",
+          "ارتبطت بعلاقات ودية وتجارية مع سلطنة الفونج، وصمدت أمام حملات الأتراك بفضل حصانة جبالها وشجاعة أهلها.",
+          "من أشهر ملوكها: المك آدم أم دبالو الذي ساند الثورة المهدية لاحقاً."
+        ],
+        "note": "تميزت مملكة تقلي بالتعايش السلمي والاندماج بين العناصر العربية والنوبية في جبال النوبة.",
+        "cards": [
+          {
+            "q": "أين قامت مملكة تقلي؟",
+            "a": "في منطقة جبال النوبة بجنوب كردفان."
+          },
+          {
+            "q": "ما اللقب الذي يحمله حاكم مملكة تقلي؟",
+            "a": "المك."
+          },
+          {
+            "q": "ما مهمة مجلس الأرابيب التسعة في تقلي؟",
+            "a": "مجلس استشاري سري اجتماعاته مغلقة لمناقشة المسائل الحساسة."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "قامت مملكة تقلي في منطقة:",
+            "opts": [
+              "البطانة",
+              "جبال النوبة",
+              "دارفور"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "يُلقب حاكم مملكة تقلي بلقب:",
+            "opts": [
+              "المانجل",
+              "السلطان",
+              "المك"
+            ],
+            "ans": 2
+          },
+          {
+            "q": "الشخص المسؤول عن حراسة وتأمين مك تقلي وصاحب النفوذ الأكبر هو:",
+            "opts": [
+              "السوكراوي",
+              "الجندي",
+              "شيخ الطواقي"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u1_7",
+        "title": "7. سلطنة الفور (1640 - 1916م)",
+        "summary": [
+          "قامت في إقليم دارفور غربي السودان، وأسسها السلطان (سليمان سولونق) عام 1640م، وجعل الإسلام دين الدولة الرسمي.",
+          "نقل السلطان أحمد بكر العاصمة إلى الفاشر، واهتم بالتعليم واستقدام العلماء.",
+          "بلغت السلطنة أوج اتساعها في عهد السلطان (تيراب) والسلطان (عبد الرحمن الرشيد) الذي أسس مدينة الفاشر كعاصمة دائمة.",
+          "سقطت السلطنة أول مرة على يد الزبير باشا رحمة عام 1874م في معركة منواشي، ثم أحياها السلطان علي دينار عام 1898م حتى استشهاده عام 1916م."
+        ],
+        "note": "اشتهرت سلطنة الفور بإرسال كسوة الكعبة المشرفة (المحمل) وإقامة أوقاف في الحرمين الشريفين (أروقة دارفور).",
+        "cards": [
+          {
+            "q": "من مؤسس سلطنة الفور الإسلامية؟",
+            "a": "السلطان سليمان سولونق عام 1640م."
+          },
+          {
+            "q": "من السلطان الذي أسس مدينة الفاشر كعاصمة دائمة؟",
+            "a": "السلطان عبد الرحمن الرشيد."
+          },
+          {
+            "q": "متى استُشهد السلطان علي دينار؟",
+            "a": "عام 1916م على يد القوات البريطانية."
+          },
+          {
+            "q": "من هو المرجع النهائي عند الخلاف في تطبيق قانون دالي؟",
+            "a": "أبو شيخ، ونائب السلطان في الإقليم يُسمى المقدوم."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "مؤسس سلطنة الفور الإسلامية عام 1640م هو:",
+            "opts": [
+              "علي دينار",
+              "سليمان سولونق",
+              "أحمد بكر"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "سقطت سلطنة الفور عام 1874م في معركة:",
+            "opts": [
+              "كركوج",
+              "منواشي",
+              "كرري"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "يُسمى نائب السلطان في أقاليم سلطنة الفور بـ:",
+            "opts": [
+              "المقدوم",
+              "المك",
+              "الحكمدار"
+            ],
+            "ans": 0
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u1_8",
+        "title": "8. الحكم التركي المصري للسودان (أسبابه وفتحه 1821م)",
+        "summary": [
+          "أرسل والي مصر (محمد علي باشا) حملتين لفتح السودان عام 1820م: الأولى بقيادة ابنه إسماعيل باشا لفتح سنار، والثانية بقيادة صهره محمد بك الدفتردار لفتح كردفان.",
+          "أسباب الغزو: البحث عن الذهب والرجال لتكوين جيش نظامي، القضاء على فلول المماليك الفارين في دنقلا، وتأمين منابع النيل والتجارة.",
+          "واجهت الحملة مقاومة عنيفة من الشايقية في معركتي (كورتي) و(جبل الدجر).",
+          "انتهت الحملة باستسلام آخر سلاطين الفونج (بادي السادس) عام 1821م وقيام الحكم التركي المصري."
+        ],
+        "note": "أحرق المك نمر زعيم الجعليين إسماعيل باشا في شندي عام 1822م احتجاجاً على الضرائب الفادحة والإهانة.",
+        "cards": [
+          {
+            "q": "اذكر ثلاثة أسباب لغزو محمد علي باشا للسودان.",
+            "a": "البحث عن الذهب، تجنيد الرجال، والقضاء على المماليك في دنقلا."
+          },
+          {
+            "q": "من قاد الحملة المتجهة إلى سنار ومن قاد حملة كردفان؟",
+            "a": "إسماعيل باشا لسنار، ومحمد بك الدفتردار لكردفان."
+          },
+          {
+            "q": "أين قاوم الشايقية جيش إسماعيل باشا؟",
+            "a": "في معركتي كورتي وجبل الدجر."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "قاد حملة فتح سنار عام 1820م:",
+            "opts": [
+              "إبراهيم باشا",
+              "إسماعيل باشا",
+              "الدفتردار"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "من أسباب غزو محمد علي للسودان القضاء على المماليك في:",
+            "opts": [
+              "دنقلا",
+              "سواكن",
+              "الأبيض"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "أول من نال لقب الحكمدار رسمياً في السودان هو:",
+            "opts": [
+              "إسماعيل باشا",
+              "خورشيد باشا",
+              "محو بك"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u1_9",
+        "title": "9. نظام الإدارة في العهد التركي المصري",
+        "summary": [
+          "اتخذ الأتراك مدينة (الخرطوم) عاصمة للسودان بدلاً من ود مدني وسنار لموقعها الاستراتيجي عند ملتقى النيلين.",
+          "قُسّم السودان إدارياً إلى مديريات (مثل دنقلا، بربر، الخرطوم، سنار، كردفان) وعلى رأس كل مديرية (مدير)، وتُقسم المديرية إلى أقسام.",
+          "أرهق الحكم التركي الأهالي بالضرائب الباهظة واستخدام القسوة في جبايتها، مما أدى لهجرة الكثيرين من قراهم."
+        ],
+        "note": "يُعد خورشيد باشا من أبرز الحكمدارية الذين عمروا مدينة الخرطوم وشجعوا التجارة والزراعة.",
+        "cards": [
+          {
+            "q": "لماذا اختار الأتراك الخرطوم عاصمة للسودان؟",
+            "a": "لموقعها المتوسط والاستراتيجي عند ملتقى النيلين الأزرق والأبيض."
+          },
+          {
+            "q": "ما اللقب الذي كان يُطلق على الحاكم العام للسودان في العهد التركي؟",
+            "a": "الحكمدار، وأول من ناله رسمياً خورشيد باشا."
+          },
+          {
+            "q": "ما سبب الضعف الإداري في هذا العهد؟",
+            "a": "التقلب بين المركزية (حكمدار بالخرطوم) واللامركزية (تبعية المديرين للقاهرة)."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "اختار الأتراك عاصمة للسودان مدينة:",
+            "opts": [
+              "أم درمان",
+              "الخرطوم",
+              "كسلا"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "كان الحاكم العام للسودان في العهد التركي يُسمى:",
+            "opts": [
+              "الوالي",
+              "الحكمدار",
+              "الخديوي"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "أول من نال لقب الحكمدار رسمياً في السودان هو:",
+            "opts": [
+              "إسماعيل باشا",
+              "خورشيد باشا",
+              "محو بك"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "زار محمد علي باشا السودان بنفسه عام 1838م للوقوف على مناطق تعدين:",
+            "opts": [
+              "النحاس",
+              "الذهب",
+              "الحديد"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u1_10",
+        "title": "10. الآثار الاقتصادية والاجتماعية للحكم التركي المصري",
+        "summary": [
+          "الإيجابيات: توحيد السودان إدارياً، إدخال محاصيل زراعية جديدة (كالقطن وقصب السكر والخضروات)، مد خطوط التلغراف والبريد، وتنشيط الملاحة النهرية.",
+          "السلبيات: فرض الضرائب الفادحة، احتكار التجارة (الصمغ والعاج)، انتشار الفساد الإداري، وتفشي تجارة الرقيق قبل محاربتها لاحقاً.",
+          "أدى الظلم والفساد وتدخل الأجانب (مثل غردون وبيكر) إلى تذمر السودانيين وتمهيد الطريق لاندلاع الثورة المهدية.",
+          "قاوم السودانيون بالهجرة والثورات الشعبية والتمرد العسكري للجهادية في مدني (1844م) والأبيض (1864م) وكسلا (1865م)."
+        ],
+        "note": "رغم ما أحدثه الحكم التركي من ربط للسودان بالعالم الخارجي، إلا أن قسوة الضرائب والفساد عجّلا بنهايته.",
+        "cards": [
+          {
+            "q": "اذكر محصولين أدخلهما الحكم التركي المصري للسودان.",
+            "a": "القطن وقصب السكر (إلى جانب الفواكه والخضروات)."
+          },
+          {
+            "q": "ما أبرز وسائل الاتصال الحديثة التي دخلت السودان في العهد التركي؟",
+            "a": "التلغراف (البرق) والبريد والبواخر النيلية."
+          },
+          {
+            "q": "أين ثار جنود الجهادية السودانيون وكيف انتهت ثورة كسلا؟",
+            "a": "في مدني والأبيض وكسلا، وانتهت ثورة كسلا (1865م) بوساطة السيد الحسن الميرغني وآدم بك العريفي."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "من المحاصيل التي أدخلها الحكم التركي المصري للسودان:",
+            "opts": [
+              "الذرة",
+              "القطن وقصب السكر",
+              "الدخن"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "أدت سياسة الضرائب والفساد في العهد التركي إلى قيام:",
+            "opts": [
+              "سلطنة الفونج",
+              "الثورة المهدية",
+              "مملكة تقلي"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "انتهت ثورة الجهادية في كسلا عام 1865م بالحوار وبوساطة قادها:",
+            "opts": [
+              "المك نمر",
+              "السيد الحسن الميرغني",
+              "الشيخ عجيب"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": "<div class=\"highlight-box\">\n            <strong>💡 النتيجة الكبرى:</strong>\n            زرعت هذه الثورات روح التحدي ومهّدت الطريق لنجاح <strong>الثورة المهدية</strong> في طرد الحكم التركي المصري.\n          </div>"
+      }
+    ]
+  },
+  {
+    "emoji": "🕌",
+    "shortTitle": "الوحدة 2: الدولة الأموية",
+    "unit": "الوحدة الثانية: تطور الدولة الإسلامية في العهد الأموي",
+    "lessons": [
+      {
+        "id": "u2_1",
+        "title": "11. قيام الدولة الأموية (41 - 132هـ)",
+        "summary": [
+          "تأسست الدولة الأموية عام 41هـ بعد تنازل الحسن بن علي رضي الله عنهما عن الخلافة لمعاوية بن أبي سفيان حقناً لدماء المسلمين، وسُمي ذلك العام بـ (عام الجماعة).",
+          "نقل معاوية بن أبي سفيان عاصمة الخلافة الإسلامية من الكوفة إلى (دمشق).",
+          "أدخل معاوية نظام الحكم الوراثي بتعيين ابنه يزيد ولياً للعهد، وأنشأ ديوان الخاتم وديوان البريد."
+        ],
+        "note": "استمرت الدولة الأموية 91 عاماً، وحكمها 14 خليفة، وكان لها دور عظيم في نشر الإسلام شرقاً وغرباً.",
+        "cards": [
+          {
+            "q": "لماذا سُمي عام 41هـ بعام الجماعة؟",
+            "a": "لاجتماع كلمة المسلمين على خليفة واحد بعد تنازل الحسن لمعاوية."
+          },
+          {
+            "q": "إلى أين نقل معاوية بن أبي سفيان عاصمة الخلافة؟",
+            "a": "إلى دمشق."
+          },
+          {
+            "q": "لماذا اختار معاوية دمشق عاصمة؟",
+            "a": "لقربها من البيزنطيين، ومناعة موقعها، وتحكمها في طرق القوافل، وكونها مقراً لأنصاره."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "سُمي عام 41هـ بعام الجماعة لتنازل الخلافة من الحسن إلى:",
+            "opts": [
+              "عبد الملك بن مروان",
+              "معاوية بن أبي سفيان",
+              "عمر بن عبد العزيز"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "عاصمة الدولة الأموية هي:",
+            "opts": [
+              "بغداد",
+              "دمشق",
+              "القاهرة"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "عُرف العام 41هـ الذي تأسست فيه الدولة الأموية بـ:",
+            "opts": [
+              "عام الفيل",
+              "عام الجماعة",
+              "عام الرمادة"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": "<div class=\"highlight-box\">\n            <strong>💡 أهم تحول سياسي:</strong>\n            تحولت الخلافة في العهد الأموي من <strong>الشورى</strong> إلى <strong>الوراثة</strong>، واتخذ الخلفاء القصور والعروش والحُجّاب.\n          </div>"
+      },
+      {
+        "id": "u2_2",
+        "title": "12. أشهر الخلفاء الأمويين",
+        "summary": [
+          "معاوية بن أبي سفيان (41-60هـ): المؤسس الأول، اهتم بالأسطول البحري ونظم البريد والشرطة.",
+          "عبد الملك بن مروان (65-86هـ): يُلقب بـ (المؤسس الثاني) لأنه قضى على الفتن، وعرب الدواوين، وضرب العملة الإسلامية (الدينار الأموي)، وبنى قبة الصخرة.",
+          "الوليد بن عبد الملك (86-96هـ): بلغت الدولة في عهده أقصى اتساع لها، واهتم بالعمران وبنى المسجد الأموي بدمشق ووسع المسجد النبوي.",
+          "عمر بن عبد العزيز (99-101هـ): يُلقب بـ (خامس الخلفاء الراشدين) لعدله وزهده، وأوقف سبّ بني هاشم، ونشر الإسلام بالحكمة والموعظة."
+        ],
+        "note": "يُعتبر عصر الوليد بن عبد الملك العصر الذهبي للدولة الأموية من حيث الفتوحات والعمران.",
+        "cards": [
+          {
+            "q": "من الخليفة الأموي الذي عرب الدواوين وصك العملة الإسلامية؟",
+            "a": "عبد الملك بن مروان."
+          },
+          {
+            "q": "من الخليفة الذي يُلقب بخامس الخلفاء الراشدين؟",
+            "a": "عمر بن عبد العزيز (وأمر بتدوين الحديث النبوي)."
+          },
+          {
+            "q": "في عهد من بُني المسجد الأموي بدمشق؟",
+            "a": "الوليد بن عبد الملك."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "يُلقب بالمؤسس الثاني للدولة الأموية:",
+            "opts": [
+              "الوليد بن عبد الملك",
+              "عبد الملك بن مروان",
+              "هشام بن عبد الملك"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "أول عملة إسلامية خالصة ضُربت في عهد:",
+            "opts": [
+              "معاوية",
+              "عبد الملك بن مروان",
+              "عمر بن عبد العزيز"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "الخليفة الذي أمر بتعريب الدواوين وضرب النقود الإسلامية هو:",
+            "opts": [
+              "معاوية بن أبي سفيان",
+              "عبد الملك بن مروان",
+              "عمر بن عبد العزيز"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": "<table class=\"mini-table\">\n              <tr><th>الخليفة</th><th>أبرز أعماله وإنجازاته</th></tr>\n              <tr><td><strong>معاوية بن أبي سفيان</strong><br>(41-60هـ)</td><td>المؤسس الأول، أنشأ جيشاً دائماً، نظم البريد، أنشأ ديواني الخاتم والرسائل.</td></tr>\n              <tr><td><strong>مروان بن الحكم</strong><br>(64-65هـ)</td><td>اختير في <strong>مؤتمر الجابية</strong> وانتقلت به الخلافة للفرع المرواني.</td></tr>\n              <tr><td><strong>عبد الملك بن مروان</strong><br>(65-86هـ)</td><td><strong>المؤسس الثاني</strong>، <strong>عرّب الدواوين</strong>، <strong>ضرب النقود الإسلامية</strong>، بنى قبة الصخرة ومدينتي واسط وتونس.</td></tr>\n              <tr><td><strong>الوليد بن عبد الملك</strong><br>(86-96هـ)</td><td>أقصى اتساع للدولة، بنى الجامع الأموي بدمشق، وسّع المسجد النبوي، وأنشأ المستشفيات ورعى ذوي الإعاقة.</td></tr>\n              <tr><td><strong>عمر بن عبد العزيز</strong><br>(99-101هـ)</td><td>نشر العدل ورد المظالم، وأمر <strong>بتدوين الحديث النبوي الشريف</strong>.</td></tr>\n              <tr><td><strong>هشام بن عبد الملك</strong></td><td>نقل العاصمة إلى <strong>الرصافة</strong>، وبنهاية عهده بدأ الضعف.</td></tr>\n            </table>"
+      },
+      {
+        "id": "u2_3",
+        "title": "13. الفتوحات الإسلامية في العهد الأموي",
+        "summary": [
+          "في الشرق (بلاد ما وراء النهر والسند): قاد قتيبة بن مسلم الباهلي الفتوحات حتى وصل حدود الصين، وفتح محمد بن القاسم الثقفي بلاد السند (باكستان حالياً).",
+          "في الشمال (آسيا الصغرى): حاصر المسلمون القسطنطينية عدة مرات في عهد معاوية وسليمان بن عبد الملك.",
+          "في الغرب (شمال إفريقيا والأندلس): أكمل عقبة بن نافع فتح شمال إفريقيا وبنى مدينة القيروان، وفتح موسى بن نصير وطارق بن زياد بلاد الأندلس عام 92هـ (711م)."
+        ],
+        "note": "وصلت الدولة الأموية في عهد الوليد بن عبد الملك من حدود الصين شرقاً إلى المحيط الأطلسي والأندلس غرباً.",
+        "cards": [
+          {
+            "q": "من القائد الذي فتح بلاد السند؟",
+            "a": "محمد بن القاسم الثقفي."
+          },
+          {
+            "q": "من بنى مدينة القيروان في تونس؟",
+            "a": "عقبة بن نافع عام 50هـ."
+          },
+          {
+            "q": "متى فُتحت بلاد الأندلس ومن قاد الفتح؟",
+            "a": "عام 92هـ بقيادة طارق بن زياد وموسى بن نصير."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "فاتح بلاد ما وراء النهر حتى حدود الصين هو:",
+            "opts": [
+              "قتيبة بن مسلم",
+              "طارق بن زياد",
+              "عقبة بن نافع"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "فُتحت بلاد الأندلس عام:",
+            "opts": [
+              "41هـ",
+              "92هـ",
+              "132هـ"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "القائد المسلم الذي فتح بلاد ما وراء النهر ووصل حدود الصين هو:",
+            "opts": [
+              "قتيبة بن مسلم",
+              "محمد بن القاسم",
+              "طارق بن زياد"
+            ],
+            "ans": 0
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u2_4",
+        "title": "14. الحضارة والإنجازات في العهد الأموي",
+        "summary": [
+          "الإدارة: تعريب الدواوين (نقلها من الفارسية والرومية إلى العربية) وتنظيم البريد لحمل أخبار الولايات.",
+          "العلوم والآداب: ازدهرت علوم القرآن والحديث والتفسير، ونشطت حركة الترجمة في عهد خالد بن يزيد بن معاوية، وظهر شعراء كبار مثل جرير والفرزدق والأخطل.",
+          "العمارة: تميزت العمارة الأموية بالزخارف والفسيفساء، ومن أشهر آثارها: مسجد قبة الصخرة بالقدس، المسجد الأموي بدمشق، وجامع القيروان."
+        ],
+        "note": "أدى تعريب الدواوين إلى توحيد لغة الإدارة في جميع أرجاء الدولة الإسلامية الواسعة.",
+        "cards": [
+          {
+            "q": "ما المقصود بتعريب الدواوين؟",
+            "a": "تحويل لغة السجلات والحسابات الحكومية من الفارسية والرومية إلى اللغة العربية."
+          },
+          {
+            "q": "اذكر ثلاثة من أشهر المعالم المعمارية الأموية.",
+            "a": "قبة الصخرة، المسجد الأموي بدمشق، وجامع القيروان."
+          },
+          {
+            "q": "إلى كم ولاية إدارية قُسمت الدولة الأموية؟",
+            "a": "إلى 5 ولايات رئيسة."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "من أشهر معالم العمارة الأموية في القدس:",
+            "opts": [
+              "المسجد الأموي",
+              "مسجد قبة الصخرة",
+              "الأزهر"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "تم تعريب الدواوين في عهد الخليفة:",
+            "opts": [
+              "عبد الملك بن مروان",
+              "يزيد بن معاوية",
+              "مروان بن محمد"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "قُسمت الدولة الأموية إدارياً إلى:",
+            "opts": [
+              "3 ولايات",
+              "5 ولايات",
+              "7 ولايات"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u2_5",
+        "title": "15. ضعف وسقوط الدولة الأموية (132هـ)",
+        "summary": [
+          "تولّي خلفاء ضعاف بعد وفاة هشام بن عبد الملك (125هـ).",
+          "إحياء العصبية القبلية بين العرب (القيسية واليمنية).",
+          "تذمر الموالي (المسلمون من غير العرب) بسبب معاملتهم أحياناً معاملة أقل من العرب في الضرائب والمناصب.",
+          "ظهور الدعوة العباسية السرية بقيادة بني العباس وأبي مسلم الخراساني، والتي انتهت بهزيمة آخر خلفاء بني أمية (مروان بن محمد) في معركة (الزاب) عام 132هـ."
+        ],
+        "note": "بعد سقوط الدولة الأموية في المشرق، نجح عبد الرحمن الداخل (صقر قريش) في تأسيس دولة أموية جديدة في الأندلس.",
+        "cards": [
+          {
+            "q": "ما المعركة الفاصلة التي سقطت بعدها الدولة الأموية؟",
+            "a": "معركة الزاب (الزاب الأصفر) عام 132هـ."
+          },
+          {
+            "q": "من آخر خلفاء بني أمية؟",
+            "a": "مروان بن محمد."
+          },
+          {
+            "q": "من هم الموالي؟",
+            "a": "المسلمون من غير العرب (كالفرس والترك والبربر)."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "انتهت الدولة الأموية عام 132هـ في معركة:",
+            "opts": [
+              "اليرموك",
+              "الزاب",
+              "حطين"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "آخر خلفاء بني أمية في المشرق هو:",
+            "opts": [
+              "مروان بن محمد",
+              "هشام بن عبد الملك",
+              "الوليد الثاني"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "آخر خلفاء بني أمية الذي قُتل في معركة الزاب الأصفر عام 132هـ هو:",
+            "opts": [
+              "هشام بن عبد الملك",
+              "مروان بن محمد",
+              "يزيد الثاني"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      }
+    ]
+  },
+  {
+    "emoji": "🌍",
+    "shortTitle": "الوحدة 3: تاريخ إفريقيا",
+    "unit": "الوحدة الثالثة: من تاريخ إفريقيا",
+    "lessons": [
+      {
+        "id": "u3_1",
+        "title": "16. انتشار الإسلام في غرب وشرق إفريقيا",
+        "summary": [
+          "انتشر الإسلام في إفريقيا جنوب الصحراء بطرق سلمية بعيدة عن الإكراه.",
+          "في غرب إفريقيا: دخل الإسلام عبر قوافل التجارة الصحراوية القادمة من شمال إفريقيا، واعتنقه ملوك ممالك غانا ومالي وسونغاي.",
+          "في شرق إفريقيا: انتشر الإسلام عبر التجار العرب والفرس القادمين عبر المحيط الهندي، فقامت مدن إسلامية مزدهرة على الساحل مثل مقديشو، ممباسة، زنجبار، وكلوة.",
+          "ظهر في شرق إفريقيا مزيج ثقافي ولغوي أثمر عن نشأة (اللغة السواحيلية) المكتوبة بحروف عربية."
+        ],
+        "note": "تُعد التجارة الصحراوية (تبادل الملح والمنسوجات بالذهب) الجسر الرئيسي لنقل الإسلام إلى غرب إفريقيا.",
+        "cards": [
+          {
+            "q": "ما أهم الممالك الإسلامية التي قامت في غرب إفريقيا؟",
+            "a": "مملكة غانا، مملكة مالي، ومملكة سونغاي."
+          },
+          {
+            "q": "كيف نشأت اللغة السواحيلية؟",
+            "a": "من امتزاج اللغة العربية باللغات الإفريقية المحلية في ساحل شرق إفريقيا."
+          },
+          {
+            "q": "في أي عام وصل الإسلام أول مرة إلى إفريقيا؟",
+            "a": "في السنة الخامسة للبعثة بالهجرة إلى الحبشة."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "من أشهر الممالك الإسلامية في غرب إفريقيا:",
+            "opts": [
+              "مالي وسونغاي",
+              "المقرة",
+              "أكسوم"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "نشأت اللغة السواحيلية في:",
+            "opts": [
+              "غرب إفريقيا",
+              "شرق إفريقيا",
+              "شمال إفريقيا"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "أول قارة وصل إليها الإسلام في السنة الخامسة للبعثة هي:",
+            "opts": [
+              "آسيا",
+              "إفريقيا",
+              "أوروبا"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u3_2",
+        "title": "17. وسائل انتشار الإسلام في إفريقيا",
+        "summary": [
+          "التجار المسلمون: بأمانتهم وصدقهم وحسن معاملتهم جذبوا السكان المحليين إلى الإسلام.",
+          "الدعاة والعلماء والمتصوفة: أسسوا المدارس والمساجد والزوايا لتعليم القرآن والفقه.",
+          "إسلام الملوك والزعماء: عندما كان يسلم الملك يتبعه شعبه، ومن أشهرهم السلطان (منسا موسى) ملك مالي.",
+          "التصاهر والاندماج الاجتماعي بين التجار العرب والمجتمعات الإفريقية."
+        ],
+        "note": "اشتهرت رحلة الحج التاريخية لسلطان مالي (منسا موسى) عام 1324م التي عرّفت العالم بثراء ومكانة ممالك غرب إفريقيا الإسلامية.",
+        "cards": [
+          {
+            "q": "اذكر أربع وسائل لانتشار الإسلام في إفريقيا.",
+            "a": "التجارة، الدعاة والعلماء، إسلام الملوك، والمصاهرة."
+          },
+          {
+            "q": "من أشهر ملوك مملكة مالي الإسلامية؟",
+            "a": "السلطان منسا موسى."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "الوسيلة الأولى التي أدخلت الإسلام إلى إفريقيا جنوب الصحراء هي:",
+            "opts": [
+              "التجارة",
+              "الغزو العسكري",
+              "الاستعمار"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "السلطان منسا موسى هو أحد أشهر ملوك مملكة:",
+            "opts": [
+              "غانا",
+              "مالي",
+              "الفونج"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "قامت سلطنة كلوة الإسلامية في:",
+            "opts": [
+              "غرب إفريقيا",
+              "الساحل الشرقي لإفريقيا",
+              "شمال إفريقيا"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u3_3",
+        "title": "18. مظاهر الحضارة الإسلامية في الممالك الإفريقية",
+        "summary": [
+          "النهضة العلمية: أصبحت مدينة (تمبكتو) في مالي منارة للعلم، واشتهر فيها جامع (سنكوري) الذي كان بمثابة جامعة يقصدها الطلاب من كل مكان.",
+          "النظام الإداري والقضائي: تطبيق الشريعة الإسلامية وتعيين القضاة والوزراء وتأمين طرق التجارة.",
+          "العمارة: بناء المساجد والقصور بالطين المجفف على طراز معماري إفريقي إسلامي فريد (مثل جامع جينيه).",
+          "الازدهار الاقتصادي: سك العملات وتنظيم الأسواق وتصدير الذهب والجلود والعاج."
+        ],
+        "note": "ضمت مكتبات تمبكتو عشرات الآلاف من المخطوطات النادرة في الفقه والطب والفلك والتاريخ.",
+        "cards": [
+          {
+            "q": "ما المدينة الإفريقية التي اشتهرت بجامع سنكوري ومكتباتها؟",
+            "a": "مدينة تمبكتو في مالي."
+          },
+          {
+            "q": "ما المادة الأساسية التي بُنيت بها مساجد غرب إفريقيا قديماً؟",
+            "a": "الطين المجفف والأخشاب."
+          },
+          {
+            "q": "ما المذهب الفقهي الذي عمل به القضاة في سلطنة كلوة؟",
+            "a": "المذهب الشافعي."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "تقع جامعة ومسجد سنكوري التاريخي في مدينة:",
+            "opts": [
+              "تمبكتو",
+              "زنجبار",
+              "مقديشو"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "من أبرز مظاهر الحضارة الإسلامية في إفريقيا تطبيق:",
+            "opts": [
+              "القانون الروماني",
+              "الشريعة الإسلامية",
+              "النظام الإقطاعي"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "المدينة التي اشتهرت بجامعتها ومكانتها العلمية في إمبراطورية صنغي هي:",
+            "opts": [
+              "كومبي صالح",
+              "تمبكتو",
+              "سواكن"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u3_4",
+        "title": "19. الاستعمار الأوروبي لإفريقيا",
+        "summary": [
+          "بدأ التغلغل الأوروبي باكتشاف البرتغاليين لسواحل إفريقيا في القرن الخامس عشر، ثم تفاقم بعد الثورة الصناعية في القرن التاسع عشر.",
+          "دوافع الاستعمار: البحث عن المواد الخام للمصانع، إيجاد أسواق لتصريف المنتجات، التنافس الاستعماري، ونشر التبشير.",
+          "عقدت الدول الأوروبية (مؤتمر برلين 1884 - 1885م) لتقسيم القارة الإفريقية فيما بينها دون مراعاة للقبائل أو الجغرافيا.",
+          "توزعت المستعمرات بين بريطانيا، فرنسا، ألمانيا، بلجيكا، البرتغال، وإيطاليا، ولم تبقَ مستقلة سوى إثيوبيا وليبيريا."
+        ],
+        "note": "أدى التقسيم العشوائي للحدود في مؤتمر برلين إلى تمزيق القبائل الواحدة بين دولتين أو أكثر.",
+        "cards": [
+          {
+            "q": "متى عُقد مؤتمر برلين وما هدفه؟",
+            "a": "عام 1884-1885م لتقسيم إفريقيا بين الدول الأوروبية الاستعمارية."
+          },
+          {
+            "q": "ما الدولتان الإفريقيتان اللتان لم تخضعا للاستعمار في نهاية القرن 19؟",
+            "a": "إثيوبيا وليبيريا."
+          },
+          {
+            "q": "ما السبب الرئيس للاستعمار الأوروبي لإفريقيا؟",
+            "a": "الدافع الاقتصادي (الحصول على المواد الخام وفتح الأسواق)."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "عُقد مؤتمر برلين لتقسيم إفريقيا عام:",
+            "opts": [
+              "1821م",
+              "1884م",
+              "1914م"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "من الدوافع الاقتصادية للاستعمار الأوروبي لإفريقيا:",
+            "opts": [
+              "نهب المواد الخام",
+              "نشر الديمقراطية",
+              "بناء الجامعات"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "السبب الرئيس للاستعمار الأوروبي لإفريقيا هو الدافع:",
+            "opts": [
+              "الديني",
+              "الاقتصادي",
+              "الثقافي"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      }
+    ]
+  },
+  {
+    "emoji": "🏛️",
+    "shortTitle": "الوحدة 4: تاريخ أوروبا",
+    "unit": "الوحدة الرابعة: من تاريخ أوروبا",
+    "lessons": [
+      {
+        "id": "u4_1",
+        "title": "20. عصر النهضة الأوروبية (مفهومه وعوامله)",
+        "summary": [
+          "النهضة الأوروبية: هي حركة إحياء للعلوم والآداب والفنون اليونانية والرومانية القديمة، والانتقال بأوروبا من العصور الوسطى المظلمة إلى العصر الحديث (القرن 14 - 16م).",
+          "انطلقت النهضة أولاً من (إيطاليا) لموقعها التجاري ووجود آثار الحضارة الرومانية فيها وتشجيع أمرائها (مثل أسرة ميديتشي) للعلماء.",
+          "عوامل قيام النهضة: الحضارة الإسلامية في الأندلس وصقلية، الحروب الصليبية التي نقلت علوم الشرق لأوروبا، فتح القسطنطينية عام 1453م وهجرة علمائها لإيطاليا، واختراع الطباعة."
+        ],
+        "note": "اخترع الألماني (يوحنا غوتنبرغ) آلة الطباعة ذات الحروف المعدنية المتحركة عام 1448م/1450م، مما ساعد على نشر الكتب بسرعة.",
+        "cards": [
+          {
+            "q": "من أي دولة انطلقت النهضة الأوروبية؟",
+            "a": "من إيطاليا."
+          },
+          {
+            "q": "من مخترع الطباعة الحديثة في أوروبا؟",
+            "a": "الألماني يوحنا غوتنبرغ."
+          },
+          {
+            "q": "كيف أثر فتح القسطنطينية عام 1453م في النهضة الأوروبية؟",
+            "a": "هاجر علماؤها إلى إيطاليا حاملين معهم المخطوطات اليونانية القديمة."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "بدأت حركة النهضة الأوروبية أولاً في:",
+            "opts": [
+              "فرنسا",
+              "إيطاليا",
+              "إنجلترا"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "مخترع آلة الطباعة ذات الحروف المعدنية هو:",
+            "opts": [
+              "غوتنبرغ",
+              "ليوناردو دافنشي",
+              "كولومبوس"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "اخترع الألماني جوتنبرج آلة الطباعة عام:",
+            "opts": [
+              "1448م",
+              "1453م",
+              "1492م"
+            ],
+            "ans": 0
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u4_2",
+        "title": "21. مظاهر النهضة الأدبية والفنية والعلمية",
+        "summary": [
+          "في الأدب: الكتابة باللغات القومية بدلاً من اللاتينية؛ ومن أشهر الأدباء: دانتي وبيترارك وميكافيلي في إيطاليا، وشكسبير وتوماس مور في إنجلترا، وسرفنتس في إسبانيا.",
+          "في الفنون (الرسم والنحت والعمارة): الاهتمام بالطبيعة وجسم الإنسان؛ ومن أشهر الفنانين: ليوناردو دافنشي (الموناليزا)، ومايكل أنجلو، وروفائيل، وبرامانتي.",
+          "في العلوم: الاعتماد على التجربة والملاحظة؛ وأثبت (كوبرنيكوس) و(غاليليو) أن الأرض تدور حول الشمس."
+        ],
+        "note": "شكّلت النهضة العلمية بداية تحرر العقل الأوروبي من الخرافات وسيطرة رجال الكنيسة على الفكر.",
+        "cards": [
+          {
+            "q": "اذكر اثنين من أشهر فناني عصر النهضة.",
+            "a": "ليوناردو دافنشي ومايكل أنجلو (وروفائيل وبرامانتي)."
+          },
+          {
+            "q": "من العالم الذي أثبت دوران الأرض حول الشمس؟",
+            "a": "كوبرنيكوس (وأيده غاليليو)."
+          },
+          {
+            "q": "من أشهر أعمال شكسبير وميكافيلي؟",
+            "a": "شكسبير: يوليوس قيصر وروميو وجوليت؛ وميكافيلي: كتاب الأمير."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "صاحب لوحة الموناليزا الشهيرة في عصر النهضة هو:",
+            "opts": [
+              "شكسبير",
+              "ليوناردو دافنشي",
+              "غاليليو"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "من أشهر أدباء عصر النهضة في إنجلترا:",
+            "opts": [
+              "دانتي",
+              "وليم شكسبير",
+              "بيترارك"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "العالم البولندي الذي أثبت دوران الأرض حول الشمس هو:",
+            "opts": [
+              "جاليليو",
+              "كوبرنيكس",
+              "أرسمسوس"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "العالم البولندي الذي أثبت أن الشمس ثابتة والأرض تدور حولها هو:",
+            "opts": [
+              "جاليليو",
+              "كوبرنيكس",
+              "أرسمسوس"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": "<table class=\"mini-table\">\n              <tr><th>الدولة</th><th>الأديب أو العالم</th><th>أبرز أعماله</th></tr>\n              <tr><td><strong>إيطاليا</strong></td><td>بترارك / بوكاتشيو / ميكافيلي / جاليليو</td><td>أمير الشعر / دي كاميرون / كتاب الأمير / المنظار الفلكي</td></tr>\n              <tr><td><strong>إنجلترا</strong></td><td>توماس مور / وليم شكسبير</td><td>اليوتوبيا / يوليوس قيصر، روميو وجوليت، تاجر البندقية</td></tr>\n              <tr><td><strong>فرنسا</strong></td><td>مونتاني / وليم بودي</td><td>كتاب التجارب / جمع المخطوطات القديمة</td></tr>\n              <tr><td><strong>إسبانيا وبولندا</strong></td><td>سرفنتس / كوبرنيكس</td><td>رواية دون كيشوت / أثبت دوران الأرض حول الشمس</td></tr>\n            </table>"
+      },
+      {
+        "id": "u4_3",
+        "title": "22. الكشوف الجغرافية الأوروبية",
+        "summary": [
+          "هي الرحلات البحرية التي قام بها الأوروبيون في القرنين 15 و16م لاكتشاف طرق تجارية جديدة وقارات مجهولة.",
+          "دوافعها: الرغبة في الوصول لتوابل الهند دون المرور بأراضي المسلمين، نشر المسيحية، وتقدم صناعة السفن واستخدام البوصلة والإسطرلاب.",
+          "الكشوف البرتغالية: اكتشف الأمير هنري الملاح سواحل إفريقيا، ووصل فاسكو دا غاما إلى الهند عبر رأس الرجاء الصالح عام 1498م بمساعدة الملاح العربي أحمد بن ماجد.",
+          "الكشوف الإسبانية: وصل كريستوفر كولومبوس إلى جزر أمريكا الوسطى عام 1492م، وسميت أمريكا باسم أمريكو فاسبوتشي، وأتم ماجلان الدوران حول الكرة الأرضية."
+        ],
+        "note": "أدت الكشوف الجغرافية إلى تحول طرق التجارة العالمية من البحر المتوسط إلى المحيط الأطلسي، مما أضعف اقتصاد العالم الإسلامي.",
+        "cards": [
+          {
+            "q": "من المكتشف الذي وصل إلى الهند عبر رأس الرجاء الصالح؟",
+            "a": "البرتغالي فاسكو دا غاما عام 1498م بمساعدة أحمد بن ماجد."
+          },
+          {
+            "q": "من اكتشف العالم الجديد (الأمريكتين) عام 1492م؟",
+            "a": "كريستوفر كولومبوس."
+          },
+          {
+            "q": "من أول من دار حول الكرة الأرضية؟",
+            "a": "الرحالة ماجلان (1519 - 1522م)."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "اكتشف طريق رأس الرجاء الصالح إلى الهند عام 1498م:",
+            "opts": [
+              "فاسكو دا غاما",
+              "كولومبوس",
+              "ماجلان"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "أدت الكشوف الجغرافية إلى تحول التجارة العالمية من البحر المتوسط إلى:",
+            "opts": [
+              "البحر الأحمر",
+              "المحيط الأطلسي",
+              "بحر العرب"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "الملاح العربي الذي ساعد فاسكو دا غاما في عبور المحيط الهندي هو:",
+            "opts": [
+              "أحمد بن ماجد",
+              "ابن بطوطة",
+              "الإدريسي"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "الفنان الذي رسم لوحة الموناليزا والعشاء الأخير هو:",
+            "opts": [
+              "روفائيل",
+              "ليوناردو دافنشي",
+              "برامانتي"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u4_4",
+        "title": "23. الثورة الصناعية (مفهومها وأسبابها)",
+        "summary": [
+          "الثورة الصناعية: هي التحول الكبير في طرق الإنتاج من العمل اليدوي البسيط إلى استخدام الآلات الضخمة في المصانع، وبدأت في النصف الثاني من القرن الثامن عشر.",
+          "انطلقت الثورة الصناعية أولاً من (بريطانيا) لتوافر الفحم والحديد فيها، واستقرارها السياسي، ووفرة رؤوس الأموال والأساطيل التجارية.",
+          "من أبرز الاختراعات: الآلة البخارية التي طورها (جيمس واط)، والقطرة البخارية لـ (ستيفنسن)، والمصباح الكهربائي لـ (أديسون)."
+        ],
+        "note": "مثّلت الآلة البخارية لـ جيمس واط المحرك الرئيسي للثورة الصناعية في المصانع ووسائل النقل.",
+        "cards": [
+          {
+            "q": "من أي دولة انطلقت الثورة الصناعية؟",
+            "a": "من بريطانيا."
+          },
+          {
+            "q": "من طور الآلة البخارية ومن اخترع القاطرة البخارية؟",
+            "a": "جيمس واط طور الآلة البخارية، وجورج ستيفنسن اخترع القاطرة البخارية."
+          },
+          {
+            "q": "من اخترع المصباح الكهربائي والهاتف؟",
+            "a": "توماس أديسون اخترع المصباح الكهربائي، وجراهام بل اخترع الهاتف."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "ظهرت الثورة الصناعية لأول مرة في:",
+            "opts": [
+              "ألمانيا",
+              "بريطانيا",
+              "إيطاليا"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "مطور الآلة البخارية هو:",
+            "opts": [
+              "جيمس واط",
+              "غوتنبرغ",
+              "نيوتن"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "اخترع القاطرة الحديدية البخارية عام 1830م المخترع:",
+            "opts": [
+              "جيمس وات",
+              "جورج ستيفنسن",
+              "توماس أديسون"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "الملاح العربي الذي ساعد فاسكو دا جاما في عبور المحيط الهندي هو:",
+            "opts": [
+              "أحمد بن ماجد",
+              "ابن بطوطة",
+              "الإدريسي"
+            ],
+            "ans": 0
+          }
+        ],
+        "extraHtml": "<div class=\"highlight-box\">\n            <strong>💡 أهم نتيجة اقتصادية:</strong>\n            فقد البحر المتوسط أهميته التجارية لصالح المحيط الأطلسي حتى افتُتحت قناة السويس عام 1869م.\n          </div>"
+      },
+      {
+        "id": "u4_5",
+        "title": "24. نتائج الثورة الصناعية",
+        "summary": [
+          "النتائج الاقتصادية: زيادة الإنتاج الصناعي وتنوعه، تطور وسائل النقل والمواصلات (السكك الحديدية والسفن البخارية)، ونمو التجارة العالمية.",
+          "النتائج الاجتماعية: هجرة السكان من الريف إلى المدن الصناعية، وظهور طبقتين جديدتين هما (طبقة أصحاب المصانع الرأسماليين) و(طبقة العمال).",
+          "النتائج السياسية: اشتداد التنافس الاستعماري بين الدول الأوروبية للحصول على المواد الخام والأسواق في إفريقيا وآسيا."
+        ],
+        "note": "أدت ظروف العمل القاسية في المصانع إلى ظهور النقابات العمالية للمطالبة بحقوق العمال وتحديد ساعات العمل.",
+        "cards": [
+          {
+            "q": "ما الطبقتان الاجتماعيتان اللتان ظهرتا نتيجة الثورة الصناعية؟",
+            "a": "طبقة أصحاب المصانع (الرأسماليين) وطبقة العمال."
+          },
+          {
+            "q": "كيف أثرت الثورة الصناعية على الاستعمار؟",
+            "a": "زادت من حاجة أوروبا للمواد الخام والأسواق، فاندفعت نحو استعمار إفريقيا وآسيا."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "من النتائج الاجتماعية للثورة الصناعية:",
+            "opts": [
+              "اختفاء المدن",
+              "هجرة السكان من الريف للمدن الصناعية",
+              "تراجع الإنتاج"
+            ],
+            "ans": 1
+          },
+          {
+            "q": "زادت الثورة الصناعية من التنافس الأوروبي للبحث عن:",
+            "opts": [
+              "المواد الخام والأسواق",
+              "الأراضي الزراعية في أوروبا",
+              "الآثار القديمة"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "اخترع القاطرة الحديدية البخارية عام 1830م المخترع:",
+            "opts": [
+              "جيمس وات",
+              "جورج ستيفنسن",
+              "توماس أديسون"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      },
+      {
+        "id": "u4_6",
+        "title": "25. الثورة الفرنسية (1789م)",
+        "summary": [
+          "اندلعت الثورة الفرنسية في 14 يوليو 1789م باقتحام سجن (الباستيل) رمز الظلم الملكي.",
+          "أسباب الثورة: الحكم الملكي المطلق المستبد (في عهد لويس السادس عشر)، الظلم الاجتماعي وتقسيم المجتمع لثلاث طبقات (النبلاء، رجال الدين، وعامة الشعب الذي يدفع كل الضرائب)، والأزمة الاقتصادية الخانقة.",
+          "ساهم مفكرو عصر التنوير مثل (فولتير، مونتسكيو، وجان جاك روسو) في توعية الشعب بحقوقه.",
+          "نتائج الثورة: إلغاء الملكية وإعلان الجمهورية، إصدار (إعلان حقوق الإنسان والمواطن)، وإلغاء الامتيازات الإقطاعية، وانتشار مبادئ الحرية والمساواة في أوروبا والعالم."
+        ],
+        "note": "يُعتبر اقتحام سجن الباستيل في 14 يوليو 1789م العيد الوطني لفرنسا وبداية سقوط الحكم المطلق في أوروبا.",
+        "cards": [
+          {
+            "q": "متى اندلعت الثورة الفرنسية وما الحدث الذي أعلن بدايتها؟",
+            "a": "14 يوليو 1789م باقتحام سجن الباستيل."
+          },
+          {
+            "q": "اذكر ثلاثة من مفكري الثورة الفرنسية.",
+            "a": "فولتير، مونتسكيو، وجان جاك روسو."
+          },
+          {
+            "q": "ما أهم وثيقة أصدرتها الثورة الفرنسية؟",
+            "a": "إعلان حقوق الإنسان والمواطن."
+          }
+        ],
+        "quiz": [
+          {
+            "q": "بدأت الثورة الفرنسية عام 1789م باقتحام سجن:",
+            "opts": [
+              "الباستيل",
+              "لندن",
+              "روما"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "من أشهر مفكري الثورة الفرنسية صاحب كتاب العقد الاجتماعي:",
+            "opts": [
+              "جان جاك روسو",
+              "نابليون",
+              "لويس السادس عشر"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "اندلعت الثورة الفرنسية ضد الملك لويس السادس عشر عام:",
+            "opts": [
+              "1776م",
+              "1789م",
+              "1830م"
+            ],
+            "ans": 1
+          }
+        ],
+        "extraHtml": ""
+      }
+    ]
+  }
+];
+
+const timelineEvents = [
+  {
+    "date": "20هـ / 641م",
+    "title": "فتح مصر بقيادة عمرو بن العاص",
+    "desc": "بداية التدفق الكبير للهجرات العربية نحو السودان."
+  },
+  {
+    "date": "31هـ / 652م",
+    "title": "اتفاقية البقط",
+    "desc": "معاهدة سلام وتجارة بين عبد الله بن سعد بن أبي السرح وملك النوبة قليدوروث."
+  },
+  {
+    "date": "41هـ / 661م",
+    "title": "قيام الدولة الأموية (عام الجماعة)",
+    "desc": "تنازل الحسن بن علي لمعاوية بن أبي سفيان ونقل العاصمة إلى دمشق."
+  },
+  {
+    "date": "92هـ / 711م",
+    "title": "فتح بلاد الأندلس",
+    "desc": "بقيادة طارق بن زياد وموسى بن نصير في عهد الوليد بن عبد الملك."
+  },
+  {
+    "date": "132هـ / 750م",
+    "title": "معركة الزاب وسقوط الدولة الأموية",
+    "desc": "هزيمة مروان بن محمد وقيام الدولة العباسية."
+  },
+  {
+    "date": "241هـ / 855م",
+    "title": "معاهدة البجا",
+    "desc": "إخضاع البجا بقيادة محمد بن عبد الله القمي وتأمين مناجم العلاقي."
+  },
+  {
+    "date": "1324م",
+    "title": "رحلة حج السلطان منسا موسى",
+    "desc": "أشهر ملوك مملكة مالي الإسلامية، عرّفت العالم بثراء وحضارة غرب إفريقيا."
+  },
+  {
+    "date": "1453م",
+    "title": "فتح القسطنطينية",
+    "desc": "هجرة علمائها إلى إيطاليا مما ساهم في انطلاق عصر النهضة الأوروبية."
+  },
+  {
+    "date": "1492م و 1498م",
+    "title": "ذروة الكشوف الجغرافية",
+    "desc": "وصول كولومبوس لأمريكا (1492م) وفاسكو دا غاما للهند (1498م)."
+  },
+  {
+    "date": "1504م / 910هـ",
+    "title": "قيام سلطنة الفونج (السلطنة الزرقاء)",
+    "desc": "تحالف عمارة دنقس وعبد الله جماع وإسقاط مملكة علوة واتخاذ سنار عاصمة."
+  },
+  {
+    "date": "1640م",
+    "title": "تأسيس سلطنة الفور الإسلامية",
+    "desc": "على يد السلطان سليمان سولونق في دارفور."
+  },
+  {
+    "date": "14 يوليو 1789م",
+    "title": "اندلاع الثورة الفرنسية",
+    "desc": "اقتحام سجن الباستيل وإعلان حقوق الإنسان والمواطن."
+  },
+  {
+    "date": "1820 - 1821م",
+    "title": "الحكم التركي المصري للسودان",
+    "desc": "حملات محمد علي باشا وسقوط سلطنة الفونج واتخاذ الخرطوم عاصمة."
+  },
+  {
+    "date": "1884 - 1885م",
+    "title": "مؤتمر برلين",
+    "desc": "اجتماع الدول الأوروبية لتقسيم القارة الإفريقية واستعمارها."
+  },
+  {
+    "date": "1916م",
+    "title": "استشهاد السلطان علي دينار",
+    "desc": "نهاية سلطنة الفور المستقلة على يد القوات البريطانية."
+  },
+  {
+    "date": "السنة 5 للبعثة",
+    "title": "هجرة الصحابة إلى الحبشة وأول وصول للإسلام إلى قا",
+    "desc": "هجرة الصحابة إلى الحبشة وأول وصول للإسلام إلى قارة إفريقيا."
+  },
+  {
+    "date": "50 هـ",
+    "title": "تأسيس عقبة بن نافع لمدينة القيروان في تونس.",
+    "desc": "تأسيس عقبة بن نافع لمدينة القيروان في تونس."
+  },
+  {
+    "date": "92 هـ",
+    "title": "عبور طارق بن زياد المضيق وفتح بلاد الأندلس.",
+    "desc": "عبور طارق بن زياد المضيق وفتح بلاد الأندلس."
+  },
+  {
+    "date": "132 هـ",
+    "title": "معركة الزاب الأصفر ومقتل مروان بن محمد وسقوط الد",
+    "desc": "معركة الزاب الأصفر ومقتل مروان بن محمد وسقوط الدولة الأموية."
+  },
+  {
+    "date": "1453 م",
+    "title": "سقوط القسطنطينية في يد العثمانيين وهجرة علمائها ",
+    "desc": "سقوط القسطنطينية في يد العثمانيين وهجرة علمائها إلى غرب أوروبا."
+  },
+  {
+    "date": "1492 م",
+    "title": "رحلة كريستوفر كولمبس واكتشاف جزر الكاريبي (العال",
+    "desc": "رحلة كريستوفر كولمبس واكتشاف جزر الكاريبي (العالم الجديد)."
+  },
+  {
+    "date": "1498 م",
+    "title": "وصول فاسكو دا جاما إلى كالكتا بالهند بمساعدة أحم",
+    "desc": "وصول فاسكو دا جاما إلى كالكتا بالهند بمساعدة أحمد بن ماجد."
+  },
+  {
+    "date": "1561 م",
+    "title": "تأسيس مملكة تقلي الإسلامية على يد قيلي أبو جريدة",
+    "desc": "تأسيس مملكة تقلي الإسلامية على يد قيلي أبو جريدة."
+  },
+  {
+    "date": "1640 م",
+    "title": "قيام سلطنة الفور في دارفور.",
+    "desc": "قيام سلطنة الفور في دارفور."
+  },
+  {
+    "date": "1780 م",
+    "title": "اختراع جيمس وات للآلة البخارية في إنجلترا.",
+    "desc": "اختراع جيمس وات للآلة البخارية في إنجلترا."
+  },
+  {
+    "date": "1864 - 1865 م",
+    "title": "ثورات الجنود السودانيين (الجهادية) في مدينتي الأ",
+    "desc": "ثورات الجنود السودانيين (الجهادية) في مدينتي الأبيض وكسلا."
+  }
+];
+
+const glossaryItems = [
+  {
+    "term": "اتفاقية البقط",
+    "def": "معاهدة سلام وتبادل تجاري عقدها عبد الله بن سعد بن أبي السرح مع ملك النوبة قليدوروث عام 31هـ، واستمرت أكثر من ستة قرون."
+  },
+  {
+    "term": "عمارة دنقس",
+    "def": "زعيم الفونج ومؤسس السلطنة الزرقاء في سنار عام 1504م بالتحالف مع الشيخ عبد الله جماع."
+  },
+  {
+    "term": "المانجل",
+    "def": "لقب سياسي كان يُطلق على حكام مشيخة العبدلاب الذين حكموا شمال السودان نيابة عن سلطان الفونج."
+  },
+  {
+    "term": "المك",
+    "def": "لقب يُطلق على ملوك مملكة تقلي في جبال النوبة (مثل المك آدم أم دبالو)، وكذلك زعماء الجعليين."
+  },
+  {
+    "term": "سليمان سولونق",
+    "def": "مؤسس سلطنة الفور الإسلامية عام 1640م، جعل الإسلام دين الدولة الرسمي."
+  },
+  {
+    "term": "الحكمدار",
+    "def": "لقب الحاكم العام للسودان خلال فترة الحكم التركي المصري (1821 - 1885م)."
+  },
+  {
+    "term": "عام الجماعة",
+    "def": "عام 41هـ الذي اجتمعت فيه كلمة المسلمين على خليفة واحد بعد تنازل الحسن بن علي لمعاوية بن أبي سفيان."
+  },
+  {
+    "term": "تعريب الدواوين",
+    "def": "نقل لغة السجلات والحسابات الإدارية للدولة الإسلامية من الفارسية والرومية إلى العربية في عهد عبد الملك بن مروان."
+  },
+  {
+    "term": "الموالي",
+    "def": "المسلمون من غير العرب (مثل الفرس والترك والبربر) الذين دخلوا الإسلام في عهد الفتوحات."
+  },
+  {
+    "term": "جامع سنكوري",
+    "def": "مسجد وجامعة علمية شهيرة في مدينة تمبكتو بمملكة مالي، كان منارة للعلم في غرب إفريقيا."
+  },
+  {
+    "term": "اللغة السواحيلية",
+    "def": "لغة إفريقية نشأت في ساحل شرق إفريقيا نتيجة امتزاج اللغة العربية باللغات المحلية."
+  },
+  {
+    "term": "مؤتمر برلين (1884م)",
+    "def": "مؤتمر عقدته الدول الأوروبية لتقسيم القارة الإفريقية لمناطق نفوذ واستعمار فيما بينها."
+  },
+  {
+    "term": "النهضة الأوروبية",
+    "def": "حركة إحياء العلوم والآداب والفنون القديمة في أوروبا (القرن 14-16م) انطلقت من إيطاليا."
+  },
+  {
+    "term": "سجن الباستيل",
+    "def": "قلعة وسجن ملكي في باريس كان رمزاً للاستبداد، وأدى اقتحامه في 14 يوليو 1789م لاندلاع الثورة الفرنسية."
+  },
+  {
+    "term": "الككر والطاقية أم قرينات",
+    "def": "شارات الملك عند سلاطين الفونج؛ الككر مقعد خشبي بسيط يُجلس عليه السلطان عند التتويج."
+  },
+  {
+    "term": "قطع الدمور",
+    "def": "قطع من النسيج المحلي استُخدمت كعملة لتثمين السلع في سلطنتي الفونج والفور."
+  },
+  {
+    "term": "قانون دالي",
+    "def": "القانون العرفي في سلطنة الفور الذي كان يُطبق جنباً إلى جنب مع الشريعة الإسلامية، ومرجعه النهائي (أبو شيخ)."
+  },
+  {
+    "term": "صرة الحرمين (المحمل)",
+    "def": "جمال محملة بمنتجات دارفور يُرسلها سلاطين الفور لتُباع في مصر ويُصرف ثمنها نقداً على الحرمين والحجاج."
+  },
+  {
+    "term": "مجلس الأرابيب التسعة",
+    "def": "مجلس استشاري سري في مملكة تقلي اجتماعاته مغلقة لمناقشة المسائل ذات الحساسية."
+  },
+  {
+    "term": "عام الجماعة (41هـ)",
+    "def": "العام الذي تنازل فيه الحسن بن علي عن الخلافة لمعاوية بن أبي سفيان واجتمعت فيه كلمة المسلمين."
+  },
+  {
+    "term": "الحضارة",
+    "def": "ثمرة كل جهد يقوم به الإنسان لتحسين ظروف حياته مادية كانت أو معنوية."
+  },
+  {
+    "term": "الاستعمار",
+    "def": "الرغبة الجامحة في امتلاك البلاد غير الأوروبية واستيطان البيض فيها أو بسط النفوذ بقوة السلاح."
+  },
+  {
+    "term": "الثورة الصناعية",
+    "def": "تحول الإنتاج الصناعي من الطرق اليدوية البسيطة إلى الآلات الميكانيكية في القرن 18م."
+  }
+];
+
+let completedLessons = JSON.parse(localStorage.getItem('sd_hist2_done') || '[]');
+let savedLessons = JSON.parse(localStorage.getItem('sd_hist2_saved') || '[]');
+let isDark = localStorage.getItem('sd_hist2_dark') === '1';
+let fontScale = parseFloat(localStorage.getItem('sd_hist2_font') || '1');
+
+let activeUnitIdx = null;
+let currentLesson = null;
+let currentCardIndex = 0;
+let isCardFlipped = false;
+let lessonQuizScore = 0, lessonQuizAnswered = 0;
+let examQuestions = [], examScore = 0, examAnswered = 0, currentExamTitle = "";
+
+function applyPreferences() {
+  document.body.classList.toggle('dark', isDark);
+  document.getElementById('themeBtn').innerText = isDark ? "☀️" : "🌙";
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+}
+
+function toggleDarkMode() {
+  isDark = !isDark;
+  localStorage.setItem('sd_hist2_dark', isDark ? '1' : '0');
+  applyPreferences();
+}
+
+function changeFont(delta) {
+  fontScale = Math.min(1.35, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+  localStorage.setItem('sd_hist2_font', fontScale);
+  applyPreferences();
+}
+
+function hideAllViews() {
+  document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+}
+
+function switchMainNav(viewName, btnEl) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+
+  hideAllViews();
+  document.getElementById(`view-${viewName}`).classList.add('active');
+  document.getElementById('backBtn').style.display = 'none';
+  document.getElementById('progressBox').style.display = 'block';
+  document.getElementById('bottomNav').style.display = 'grid';
+
+  if (viewName === 'home') renderHomeIcons();
+  if (viewName === 'timeline') renderTimeline();
+  if (viewName === 'glossary') renderGlossary();
+  if (viewName === 'saved') renderSaved();
+  window.scrollTo(0, 0);
+}
+
+function renderHomeIcons() {
+  const grid = document.getElementById('unitsGridContainer');
+  grid.innerHTML = "";
+  let totalLessons = 0;
+
+  syllabus.forEach((u, uIdx) => {
+    totalLessons += u.lessons.length;
+    const doneCount = u.lessons.filter(l => completedLessons.includes(l.id)).length;
+    const pct = Math.round((doneCount / u.lessons.length) * 100);
+
+    const card = document.createElement('div');
+    card.className = 'unit-icon-card';
+    card.onclick = () => openUnitView(uIdx);
+    card.innerHTML = `
+      <div class="unit-emoji">${u.emoji}</div>
+      <div class="unit-icon-title">${u.shortTitle}</div>
+      <div class="unit-icon-sub">${u.lessons.length} دروس • مكتمل ${doneCount}/${u.lessons.length}</div>
+      <div class="unit-mini-bar"><div class="unit-mini-fill" style="width:${pct}%"></div></div>
+    `;
+    grid.appendChild(card);
+  });
+
+  updateProgress(totalLessons);
+}
+
+function filterLessons() {
+  const q = document.getElementById('searchInput').value.trim();
+  const resBox = document.getElementById('searchResultsContainer');
+  const gridBox = document.getElementById('unitsGridContainer');
+
+  if (!q) {
+    resBox.innerHTML = "";
+    gridBox.style.display = "grid";
+    return;
+  }
+
+  gridBox.style.display = "none";
+  const matches = [];
+  syllabus.forEach(u => {
+    u.lessons.forEach(l => {
+      if (l.title.includes(q) || u.unit.includes(q) || l.summary.some(s => s.includes(q))) {
+        matches.push({ unit: u.shortTitle, lesson: l });
+      }
+    });
+  });
+
+  if (matches.length === 0) {
+    resBox.innerHTML = `<div class="content-card" style="text-align:center; color:var(--muted);">لا توجد دروس مطابقة للبحث.</div>`;
+    return;
+  }
+
+  resBox.innerHTML = `<div class="unit-card">` + matches.map(m => `
+    <div class="lesson-item" onclick="openLesson('${m.lesson.id}', true)">
+      <div>
+        <div style="font-size:0.74rem; color:var(--muted);">${m.unit}</div>
+        <div class="lesson-title">${m.lesson.title}</div>
+      </div>
+      <span style="color:var(--muted);">❮</span>
+    </div>
+  `).join('') + `</div>`;
+}
+
+function openUnitView(uIdx) {
+  activeUnitIdx = uIdx;
+  const u = syllabus[uIdx];
+  const doneInUnit = u.lessons.filter(l => completedLessons.includes(l.id)).length;
+
+  hideAllViews();
+  document.getElementById('view-unit').classList.add('active');
+  document.getElementById('progressBox').style.display = 'none';
+  document.getElementById('bottomNav').style.display = 'none';
+  document.getElementById('backBtn').style.display = 'inline-block';
+
+  document.getElementById('selectedUnitContainer').innerHTML = `
+    <div class="unit-card">
+      <div class="unit-header">
+        <h2>${u.emoji} ${u.unit}</h2>
+        <span class="unit-badge">${doneInUnit}/${u.lessons.length}</span>
+      </div>
+      <div>
+        ${u.lessons.map(lesson => `
+          <div class="lesson-item" onclick="openLesson('${lesson.id}', false)">
+            <div class="lesson-title">
+              <span class="status-dot ${completedLessons.includes(lesson.id) ? 'done' : ''}"></span>
+              <span>${lesson.title}</span>
+            </div>
+            <div>
+              ${savedLessons.includes(lesson.id) ? '<span class="fav-star">★</span>' : ''}
+              <span style="color:var(--muted); margin-right:6px;">❮</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="unit-quiz-footer">
+        <button class="unit-exam-btn" onclick="openUnitExam(${uIdx})">📝 اختبار شامل للوحدة</button>
+      </div>
+    </div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function handleBack() {
+  const activeView = document.querySelector('.view-section.active').id;
+  if (activeView === 'view-lesson' && activeUnitIdx !== null) {
+    openUnitView(activeUnitIdx);
+  } else {
+    activeUnitIdx = null;
+    switchMainNav('home', document.querySelectorAll('.nav-item')[0]);
+  }
+}
+
+function goHome() {
+  activeUnitIdx = null;
+  switchMainNav('home', document.querySelectorAll('.nav-item')[0]);
+}
+
+function updateProgress(total = 25) {
+  const done = completedLessons.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progressText').innerText = `${done} / ${total} درس (${pct}%)`;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function renderTimeline() {
+  document.getElementById('timelineContainer').innerHTML = timelineEvents.map(ev => `
+    <div class="tl-item">
+      <span class="tl-date">${ev.date}</span>
+      <div class="tl-title">${ev.title}</div>
+      <div class="tl-desc">${ev.desc}</div>
+    </div>
+  `).join('');
+}
+
+function renderGlossary() {
+  const q = document.getElementById('glossSearch').value.trim();
+  const filtered = glossaryItems.filter(g => g.term.includes(q) || g.def.includes(q));
+  document.getElementById('glossaryContainer').innerHTML = filtered.map(g => `
+    <div class="gloss-card">
+      <div class="gloss-term">${g.term}</div>
+      <div class="gloss-def">${g.def}</div>
+    </div>
+  `).join('') || '<p style="text-align:center; color:var(--muted); padding:20px;">لا توجد نتائج مطابقة.</p>';
+}
+
+function renderSaved() {
+  const container = document.getElementById('savedContainer');
+  const list = [];
+  syllabus.forEach(u => u.lessons.forEach(l => {
+    if (savedLessons.includes(l.id)) list.push({ unit: u.unit, lesson: l });
+  }));
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="content-card" style="text-align:center; padding:30px;">
+      <p style="font-size:1.1rem; margin-bottom:6px;">قائمة المفضلة فارغة حالياً</p>
+      <p style="font-size:0.85rem; color:var(--muted);">افتح أي درس واضغط على زر (☆ حفظ) لإضافته هنا لمراجعة ليلة الامتحان.</p>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = `<div class="unit-card">` + list.map(item => `
+    <div class="lesson-item" onclick="openLesson('${item.lesson.id}', true)">
+      <div>
+        <div style="font-size:0.75rem; color:var(--muted);">${item.unit}</div>
+        <div class="lesson-title">${item.lesson.title}</div>
+      </div>
+      <span class="fav-star">★</span>
+    </div>
+  `).join('') + `</div>`;
+}
+
+function openLesson(lessonId, fromSearchOrSaved = false) {
+  if (fromSearchOrSaved) activeUnitIdx = null;
+  let foundUnit = "";
+  syllabus.forEach(u => {
+    const l = u.lessons.find(item => item.id === lessonId);
+    if (l) { currentLesson = l; foundUnit = u.unit; }
+  });
+  if (!currentLesson) return;
+
+  hideAllViews();
+  document.getElementById('view-lesson').classList.add('active');
+  document.getElementById('progressBox').style.display = 'none';
+  document.getElementById('bottomNav').style.display = 'none';
+  document.getElementById('backBtn').style.display = 'inline-block';
+
+  document.getElementById('lessonUnitLabel').innerText = foundUnit;
+  document.getElementById('lessonTitleLabel').innerText = currentLesson.title;
+
+  document.getElementById('summaryList').innerHTML = currentLesson.summary.map(p => `<li>${p}</li>`).join('');
+  document.getElementById('extraBlocks').innerHTML = currentLesson.extraHtml || '';
+  document.getElementById('lessonNote').innerHTML = `<strong>💡 إضاءة:</strong> ${currentLesson.note}`;
+  updateCompleteBtn();
+  updateBookmarkBtn();
+
+  currentCardIndex = 0;
+  renderCard();
+  renderLessonQuiz();
+  switchTab('summary', document.querySelectorAll('.tab-btn')[0]);
+  window.scrollTo(0, 0);
+}
+
+function switchTab(tabName, btnEl) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btnEl.classList.add('active');
+  document.getElementById('tab-summary').style.display = tabName === 'summary' ? 'block' : 'none';
+  document.getElementById('tab-cards').style.display = tabName === 'cards' ? 'block' : 'none';
+  document.getElementById('tab-quiz').style.display = tabName === 'quiz' ? 'block' : 'none';
+}
+
+function toggleComplete() {
+  const idx = completedLessons.indexOf(currentLesson.id);
+  if (idx === -1) completedLessons.push(currentLesson.id);
+  else completedLessons.splice(idx, 1);
+  localStorage.setItem('sd_hist2_done', JSON.stringify(completedLessons));
+  updateCompleteBtn();
+}
+
+function updateCompleteBtn() {
+  const btn = document.getElementById('completeBtn');
+  const isDone = completedLessons.includes(currentLesson.id);
+  btn.innerText = isDone ? "✓ تم إنجاز هذا الدرس (اضغط للإلغاء)" : "✓ تحديد الدرس كمكتمل";
+  btn.style.background = isDone ? "#4b5563" : "var(--success)";
+}
+
+function toggleBookmark() {
+  const idx = savedLessons.indexOf(currentLesson.id);
+  if (idx === -1) savedLessons.push(currentLesson.id);
+  else savedLessons.splice(idx, 1);
+  localStorage.setItem('sd_hist2_saved', JSON.stringify(savedLessons));
+  updateBookmarkBtn();
+}
+
+function updateBookmarkBtn() {
+  const btn = document.getElementById('bookmarkBtn');
+  const isSaved = savedLessons.includes(currentLesson.id);
+  btn.innerText = isSaved ? "★ محفوظ" : "☆ حفظ";
+  btn.classList.toggle('saved', isSaved);
+}
+
+function renderCard() {
+  const cards = currentLesson.cards;
+  const cardEl = document.getElementById('flashcard');
+  isCardFlipped = false;
+  cardEl.classList.remove('flipped');
+  document.getElementById('fcLabel').innerText = "السؤال / المصطلح (اضغط للقلب)";
+  document.getElementById('fcText').innerText = cards[currentCardIndex].q;
+  document.getElementById('fcCounter').innerText = `${currentCardIndex + 1} / ${cards.length}`;
+}
+
+function flipCard() {
+  const cards = currentLesson.cards;
+  const cardEl = document.getElementById('flashcard');
+  isCardFlipped = !isCardFlipped;
+  if (isCardFlipped) {
+    cardEl.classList.add('flipped');
+    document.getElementById('fcLabel').innerText = "الإجابة";
+    document.getElementById('fcText').innerText = cards[currentCardIndex].a;
+  } else {
+    cardEl.classList.remove('flipped');
+    document.getElementById('fcLabel').innerText = "السؤال / المصطلح (اضغط للقلب)";
+    document.getElementById('fcText').innerText = cards[currentCardIndex].q;
+  }
+}
+
+function nextCard() { if (currentCardIndex < currentLesson.cards.length - 1) { currentCardIndex++; renderCard(); } }
+function prevCard() { if (currentCardIndex > 0) { currentCardIndex--; renderCard(); } }
+
+function renderLessonQuiz() {
+  const qContainer = document.getElementById('quizContainer');
+  document.getElementById('quizScore').style.display = 'none';
+  lessonQuizScore = 0; lessonQuizAnswered = 0;
+
+  qContainer.innerHTML = currentLesson.quiz.map((item, qIdx) => `
+    <div class="quiz-q" id="qbox_${qIdx}">
+      <p>${qIdx + 1}. ${item.q}</p>
+      ${item.opts.map((opt, oIdx) => `<button class="opt-btn" onclick="checkLessonAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>`).join('')}
+    </div>
+  `).join('');
+}
+
+function checkLessonAnswer(qIdx, selectedIdx, btnEl) {
+  const qBox = document.getElementById(`qbox_${qIdx}`);
+  if (qBox.dataset.answered) return;
+  qBox.dataset.answered = "true";
+  lessonQuizAnswered++;
+
+  const correctIdx = currentLesson.quiz[qIdx].ans;
+  const buttons = qBox.querySelectorAll('.opt-btn');
+
+  if (selectedIdx === correctIdx) { btnEl.classList.add('correct'); lessonQuizScore++; }
+  else { btnEl.classList.add('wrong'); buttons[correctIdx].classList.add('correct'); }
+
+  if (lessonQuizAnswered === currentLesson.quiz.length) {
+    const scoreBox = document.getElementById('quizScore');
+    scoreBox.style.display = 'block';
+    scoreBox.innerText = `نتيجتك في هذا الدرس: ${lessonQuizScore} من ${currentLesson.quiz.length}`;
+  }
+}
+
+/* Unit & Global Exams */
+function openUnitExam(uIdx) {
+  const unitObj = syllabus[uIdx];
+  const pool = [];
+  unitObj.lessons.forEach(l => l.quiz.forEach(q => pool.push(q)));
+  startExam("اختبار شامل للوحدة", unitObj.unit, pool.slice(0, 12));
+}
+
+function openGlobalExam() {
+  const pool = [];
+  syllabus.forEach(u => u.lessons.forEach(l => l.quiz.forEach(q => pool.push(q))));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  startExam("الامتحان التجريبي الشامل", "جميع وحدات كتاب التاريخ - ثاني متوسط", pool.slice(0, 15));
+}
+
+function startExam(subLabel, mainTitle, questions) {
+  examQuestions = questions;
+  currentExamTitle = mainTitle;
+  examScore = 0; examAnswered = 0;
+
+  hideAllViews();
+  document.getElementById('view-exam').classList.add('active');
+  document.getElementById('progressBox').style.display = 'none';
+  document.getElementById('bottomNav').style.display = 'none';
+  document.getElementById('backBtn').style.display = 'inline-block';
+
+  document.getElementById('examSubLabel').innerText = subLabel;
+  document.getElementById('examMainTitle').innerText = mainTitle;
+  document.getElementById('examScore').style.display = 'none';
+  document.getElementById('shareScoreBtn').style.display = 'none';
+
+  document.getElementById('examContainer').innerHTML = examQuestions.map((item, qIdx) => `
+    <div class="quiz-q" id="eqbox_${qIdx}">
+      <p>${qIdx + 1}. ${item.q}</p>
+      ${item.opts.map((opt, oIdx) => `<button class="opt-btn" onclick="checkExamAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>`).join('')}
+    </div>
+  `).join('');
+  window.scrollTo(0, 0);
+}
+
+function checkExamAnswer(qIdx, selectedIdx, btnEl) {
+  const qBox = document.getElementById(`eqbox_${qIdx}`);
+  if (qBox.dataset.answered) return;
+  qBox.dataset.answered = "true";
+  examAnswered++;
+
+  const correctIdx = examQuestions[qIdx].ans;
+  const buttons = qBox.querySelectorAll('.opt-btn');
+
+  if (selectedIdx === correctIdx) { btnEl.classList.add('correct'); examScore++; }
+  else { btnEl.classList.add('wrong'); buttons[correctIdx].classList.add('correct'); }
+
+  if (examAnswered === examQuestions.length) {
+    const pct = Math.round((examScore / examQuestions.length) * 100);
+    const grade = pct >= 85 ? "ممتاز 🌟" : pct >= 70 ? "جيد جداً 👍" : pct >= 50 ? "جيد ✔️" : "يحتاج مراجعة 📚";
+    const scoreBox = document.getElementById('examScore');
+    scoreBox.style.display = 'block';
+    scoreBox.innerText = `النتيجة النهائية: ${examScore} من ${examQuestions.length} (${pct}%) — التقدير: ${grade}`;
+    document.getElementById('shareScoreBtn').style.display = 'block';
+  }
+}
+
+function shareResult() {
+  const pct = Math.round((examScore / examQuestions.length) * 100);
+  const text = `حصلت على ${examScore} من ${examQuestions.length} (${pct}%) في (${currentExamTitle}) عبر تطبيق تاريخ الصف الثاني المتوسط - المنهج السوداني! 🇸🇩📚`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+applyPreferences();
+renderHomeIcons();
+</script>
+</body>
+</html>
